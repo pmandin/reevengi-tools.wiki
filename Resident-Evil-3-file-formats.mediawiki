@@ -35,7 +35,7 @@ Here is the list of file formats that can be found in the .DAT archive files. Or
 |[[.DO2]]
 |Door data
 |-
-|[[.EMD (Resident Evil 3 PC)|.EMD]]
+|[[.EMD (Resident Evil 3)|.EMD]]
 |Monster and NPC data, 3D model
 |-
 |[[.ESP]]
