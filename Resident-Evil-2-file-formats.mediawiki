@@ -47,7 +47,7 @@
 |[[.PLD|.PLW]]
 |Player weapon? (same structure as .PLD)
 |-
-|[[.RDT]]
+|[[.RDT (Resident Evil 2)|.RDT]]
 |Room description
 |-
 |[[.SAP]]
