@@ -5,7 +5,8 @@ The .EMD file format is used by Resident Evil 2. It contains the description of 
 == Structure ==
 
 The values are stored in Little-Endian order.
-Directory
+
+== Directory ==
 
 The start of the file holds offset and count to a directory:
 
@@ -18,7 +19,8 @@ The directory is an array of 'unsigned long' offsets to small parts (files), and
 File/section 0
 
 NULL terminated list of unknown stuff
-File/section 1, animation steps
+
+=== File/section 1, animation steps ===
 
 This section starts with this header, a certain number of records composed of count and offsets.
 
@@ -38,7 +40,7 @@ Then you'll finally find the 'unsigned long' byte length of the section.
 
 unsigned long length;
 
-File/section 2, skeleton
+=== File/section 2, skeleton ===
 
 This section starts with a header:
 
@@ -104,22 +106,28 @@ ZZ	-ZZ-	bits 11-4 of z angle for mesh # 1
 and so on ...
 
 12 bits values mean the complete cycle is done with values from 0 to 4095.
-File/section 3, animation steps
+
+=== File/section 3, animation steps ===
 
 Same format as section 1.
-File/section 4, skeleton
+
+=== File/section 4, skeleton ===
 
 Same format as section 2.
-File/section 5, animation steps
+
+=== File/section 5, animation steps ===
 
 Same format as section 1.
-File/section 6, skeleton
+
+=== File/section 6, skeleton ===
 
 Same format as section 2.
-File/section 7, meshes
+
+=== File/section 7, meshes ===
 
 The 7th object holds the 3D stuff. Maybe the rest of the file is use to store animations, and links between primitives.
-Header
+
+==== Header ====
 
 typedef struct {
     unsigned long length; /* Section length in bytes */
@@ -127,7 +135,7 @@ typedef struct {
     unsigned long obj_count; /* Number of objects in model */
 } emd_model_header_t;
 
-Objects
+==== Objects ====
 
 The model is separated in 'obj_count/2' objects. Following the header is the description of each object, in the form of an array of 'model_object'. Each offset is relative to the first emd_model_object_t.
 
@@ -156,7 +164,7 @@ typedef struct {
     unsigned long quadtexture_offset; /* Offset to quad texture data, array of emd_quadtexture_t */
 } emd_model_quads_t;
 
-Index arrays
+==== Index arrays ====
 
 Normal and vertex coordinates are saved in same format:
 
