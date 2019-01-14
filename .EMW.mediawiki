@@ -7,4 +7,4 @@ The '''.EMW''' file format is used by [[Resident Evil]]. It contains data relate
 
 The values are stored in Little-Endian order.
 
-See [[.EMD (Resident Evil 2)|.EMD]] file, section 2 for content.
+See [[.EMD (Resident Evil 2 PC)|.EMD]] file, section 2 for content.
