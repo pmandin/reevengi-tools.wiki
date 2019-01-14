@@ -1,7 +1,8 @@
- Games
+== Games ==
 
 The .EMD file format is used by Resident Evil 2. It contains the description of 3D models of the game (enemies, player, etc...).
-Structure
+
+== Structure ==
 
 The values are stored in Little-Endian order.
 Directory
