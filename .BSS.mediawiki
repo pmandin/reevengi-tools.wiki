@@ -1,4 +1,3 @@
-[[Category:File format|B]]
 == Games ==
 
 The '''.BSS''' file format is used on [[Resident Evil]] game series on Playstation to store the 2D background images. A file holds all different views (camera angles) for the same room.
