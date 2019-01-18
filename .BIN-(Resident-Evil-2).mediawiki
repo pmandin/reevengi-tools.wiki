@@ -1,39 +1,50 @@
- Games
+== Games ==
 
 The .BIN file format is used to store different files, with many different formats.
-Structure
+
+== Structure ==
 
 The values are stored in Little-Endian order.
-Resident Evil 2 PC, common/bin/espdata1.bin
+
+== Resident Evil 2 PC, common/bin/espdata1.bin ==
 
 Same format as common/bin/roomcut.bin . However, some offsets which are 0 must be ignored (skipped).
-Resident Evil 2 PC, common/bin/espdata2.bin
+
+== Resident Evil 2 PC, common/bin/espdata2.bin ==
 
 Same format as common/bin/roomcut.bin . However, some offsets which are 0 must be ignored (skipped).
-Resident Evil 2 PC, common/bin/itemdata.bin
+
+== Resident Evil 2 PC, common/bin/itemdata.bin ==
 
 Same format as common/bin/roomcut.bin
-Resident Evil 2 PC, common/bin/roomcut.bin
+
+== Resident Evil 2 PC, common/bin/roomcut.bin ==
 
 This file contains several ADT images concatenated one after the other. It starts with an array of unsigned long offsets to each ADT image in the archive file.
 
 The number of images in the archive is thus the first offset/4, which is also the number of offsets stored at the start of the archive file.
-Resident Evil 2 PC, common/datp/espcore.bin
+
+== Resident Evil 2 PC, common/datp/espcore.bin ==
 
 This file contains several TIM images concatenated one after the other.
-Resident Evil 2 PC, common/file/filexx.bin
+
+== Resident Evil 2 PC, common/file/filexx.bin ==
 
 These files contain several ADT images concatened one after the other. It starts with the following header:
 
+<pre><nowiki>
 typedef struct {
 	unsigned long offsets[32];	/* Offsets to embedded ADT image in this file, or NULL if no ADT file */
 } bin_adt_collection_t;
+</nowiki></pre>
 
 Note: the offsets are relative to the end of the header, so you must add 0x80 to the offsets stored in the array.
-Resident Evil 2 PS1 demo, dat/*.bin
+
+== Resident Evil 2 PS1 demo, dat/*.bin ==
 
 These files contain several embedded files. Each file has the following header:
 
+<pre><nowiki>
 typedef struct {
 	unsigned long unknown0;
 	unsigned long length;	/* File length */
@@ -41,3 +52,4 @@ typedef struct {
 	unsigned long unknown1[1+12];
 	unsigned char filename[0x800-0x40];	/* File name */
 } re2ps1demo_datbin_header_t;
+</nowiki></pre>
