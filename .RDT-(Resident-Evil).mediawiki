@@ -562,8 +562,8 @@ This script is run regularly to update stuff in current room. It follows same st
 
 == Offset 9, skeleton ==
 
-See File/Section 0 of [[.EMD_(Resident_Evil)]]
+See File/Section 0 of [[.EMD-(Resident-Evil)]]
 
 == Offset 10, skeleton animation steps ==
 
-See File/Section 1 of [[.EMD_(Resident_Evil)]]
+See File/Section 1 of [[.EMD-(Resident-Evil)]]
