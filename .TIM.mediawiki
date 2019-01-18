@@ -1,4 +1,3 @@
-[[Category:File format|T]]
 == Games ==
 
 The '''.TIM''' file format is the standard file format for images on Playstation. It is also used by many PC ports of Playstation games, like [[Resident Evil]], [[Resident Evil 2]], [[Resident Evil 3]], or [[Wipeout]].
