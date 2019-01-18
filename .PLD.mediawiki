@@ -1,4 +1,3 @@
-[[Category:File format|E]]
 == Games ==
 
 The '''.PLD''' and '''.PLW''' file format are used by [[Resident Evil 3]]. It contains data related to player model, and follows same structure as [[.EMD (Resident Evil 3 PC)|.EMD]] files. The difference is the number of sections, and the extra [[.TIM]] file.
