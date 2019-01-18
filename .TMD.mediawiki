@@ -1,4 +1,3 @@
-[[Category:File format|T]]
 == Games ==
 
 The '''.TMD''' file format is the standard file format for 3D objects on Playstation. It is also used by many PC ports of Playstation games, like [[Resident Evil]], [[Resident Evil 2]], [[Resident Evil 3]].
