@@ -29,6 +29,7 @@ typedef struct {
 
 Following the header lies an array of offsets to objects in file.
 
+<pre><nowiki>
 Offset 0: unknown
 Offset 1: embedded VAB file
 Offset 2-6: unknown
@@ -47,6 +48,7 @@ Offset 19: unknown
 Offset 20: list of embedded TIM files (sprites to display on background image)
 Offset 21: another set of TIM files (or this offset=length of file if not present)
 Offset 22: unknown (0 if not present)
+</nowiki></pre>
 
 === Offset 0 ===
 
