@@ -1,4 +1,3 @@
-[[Category:File format|A]]
 == Games ==
 
 The '''.ADT''' file format is used by [[Resident Evil 2]] on PC. It contains a compressed image, either as a RAW 320x240 image (without header), or as a TIM image.
