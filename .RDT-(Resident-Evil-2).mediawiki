@@ -12,6 +12,7 @@ The file is always named roomSXXP.rdt. 'S' is the game status/stage. 'XX' is the
 
 A RDT file starts with a 8-byte array, to store count for different objects.
 
+<pre><nowiki>
 typedef struct {
   char unknown0;
   char num_object7; /* Number of objects at offset 7, seems to be number of cameras of the room */
@@ -22,6 +23,7 @@ typedef struct {
   char unknown6;
   char unknown7;
 } rdt_header_t;
+</nowiki></pre>
 
 == Object list ==
 
@@ -50,10 +52,12 @@ Offset 22: unknown (0 if not present)
 
 Its length is always 192 bytes. It's an array of 48 elements:
 
+<pre><nowiki>
 typedef struct {
   short unknown0; /* Always 0xffff or 0 */
   short unknown1; /* 0xffff if unknown0=0xffff, or something else otherwise */
 } rdt_offset0elt_t;
+</nowiki></pre>
 
 === Offset 1 ===
 
@@ -63,6 +67,7 @@ The embedded VAB file is a sound bank. Either it is the one for the background m
 
 First there is this structure, used as header:
 
+<pre><nowiki>
 typedef struct {
   unsigned long unknown0;
   unsigned long count; /* Number of elements+1 in array following, i.e 16 here means 15 elements */
@@ -70,9 +75,11 @@ typedef struct {
   unsigned short constant0; /* Seems always 0xffff */
   unsigned long constant1; /* Seems always 0xc5c5c5c5 */
 } rdt_offset6_t;
+</nowiki></pre>
 
 Then follows an array of elements with following structure:
 
+<pre><nowiki>
 typedef struct {
   short unknown0;
   short unknown1;
@@ -82,6 +89,7 @@ typedef struct {
   unsigned short unknown5;
   unsigned long unknown6;
 } rdt_offset6elt_t;
+</nowiki></pre>
 
 === Offset 7, camera positions ===
 
@@ -89,6 +97,7 @@ This array has the same number of items, as the number of images for a room.
 
 This is an array of the following structures:
 
+<pre><nowiki>
 typedef struct {
 	unsigned short unknown0;
 	unsigned short const0;	/* 0x683c, or 0x73b7 */
@@ -101,28 +110,33 @@ typedef struct {
 	unsigned long masks_offset;	/* Offset to background image masks in the file, see below */
 					/* 0xffffffff if no masking */
 } rdt_camera_pos_t;
+</nowiki></pre>
 
-[edit]
-Image masks
+==== Image masks ====
 
 The masks_offset is an offset to an extra structure, which has following header:
 
+<pre><nowiki>
 typedef struct {
 	unsigned short count_offsets;	/* Number of global offsets, or 0xffff for none */
 	unsigned short count_masks;	/* Number of masks, or 0xffff for none */
 } rdt_masks_t;
+</nowiki></pre>
 
 Then you have 'rdt_mask_offset_t' items, which have a 8-byte length. Summing all 'count' fields should equal the 'count_masks' of the rdt_masks_t structure.
 
+<pre><nowiki>
 typedef struct {
 	unsigned short count;	/* Number of masks, with which to use this structure */
 	unsigned short unknown;
 	unsigned short dst_x;	/* Destination position on background image/screen, to be added */
 	unsigned short dst_y;
 } rdt_mask_offset_t;
+</nowiki></pre>
 
 And then you have 'rdt_[rect|square]_mask_t' items, which have either 12-byte (rectangular mask) or 8-byte length (square mask). The length is 12 if bytes 6-7 (rdt_square_mask_t.size field) are zero, and 8 otherwise. The 'depth' value is the Z distance of the mask from the camera (low value=near, high value=far).
 
+<pre><nowiki>
 typedef struct {
 	unsigned char src_x;	/* Source position in common/objspr/rsRXXP.adt image file */
 	unsigned char src_y;
@@ -141,6 +155,7 @@ typedef struct {
 	unsigned short zero;
 	unsigned short width, height;	/* Dimensions of mask */
 } rdt_rect_mask_t;
+</nowiki></pre>
 
 === Offset 8, camera switches ===
 
