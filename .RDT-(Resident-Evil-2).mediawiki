@@ -1,14 +1,14 @@
- Games
+== Games ==
 
 The .RDT file format is used to stored the description of a room in Resident Evil 2. It should contain the camera position (to correctly display 3D objects), the background images and sprites used to draw the scene, description of when to change camera, position of enemies when entering room, and so on...
-[edit]
-Structure
+
+== Structure ==
 
 The values are stored in Little-Endian order.
 
 The file is always named roomSXXP.rdt. 'S' is the game status/stage. 'XX' is the location number. 'P' is the player number (0 for Leon, 1 for Claire).
-[edit]
-Header
+
+== Header ==
 
 A RDT file starts with a 8-byte array, to store count for different objects.
 
@@ -23,8 +23,7 @@ typedef struct {
   char unknown7;
 } rdt_header_t;
 
-[edit]
-Object list
+== Object list ==
 
 Following the header lies an array of offsets to objects in file.
 
@@ -47,8 +46,7 @@ Offset 20: list of embedded TIM files (sprites to display on background image)
 Offset 21: another set of TIM files (or this offset=length of file if not present)
 Offset 22: unknown (0 if not present)
 
-[edit]
-Offset 0
+=== Offset 0 ===
 
 Its length is always 192 bytes. It's an array of 48 elements:
 
@@ -57,12 +55,11 @@ typedef struct {
   short unknown1; /* 0xffff if unknown0=0xffff, or something else otherwise */
 } rdt_offset0elt_t;
 
-[edit]
-Offset 1
+=== Offset 1 ===
 
 The embedded VAB file is a sound bank. Either it is the one for the background music for the room, or the sounds needed for various effects (fire, puzzles, triggers and the like).
-[edit]
-Offset 6
+
+=== Offset 6 ===
 
 First there is this structure, used as header:
 
@@ -86,8 +83,7 @@ typedef struct {
   unsigned long unknown6;
 } rdt_offset6elt_t;
 
-[edit]
-Offset 7, camera positions
+=== Offset 7, camera positions ===
 
 This array has the same number of items, as the number of images for a room.
 
@@ -146,8 +142,7 @@ typedef struct {
 	unsigned short width, height;	/* Dimensions of mask */
 } rdt_rect_mask_t;
 
-[edit]
-Offset 8, camera switches
+=== Offset 8, camera switches ===
 
 This array has a variable length. The list is terminated with 0xffffffff value for the first 4 bytes of the structure. It contains a description of a zone in 3D space, where you switch from one camera to the other when the player crosses it.
 
@@ -163,8 +158,7 @@ typedef struct {
   short x4,y4;
 } rdt_camera_switch_t;
 
-[edit]
-Offset 9, lights
+=== Offset 9, lights ===
 
 Up to 3 lights can be defined for each camera. The first 2 are stored in the file, and the remaining one can be defined in-game by the game scripts.
 
@@ -186,8 +180,7 @@ typedef struct {
 
 rdt_light_t lights[num_cameras];
 
-[edit]
-Offset 10
+=== Offset 10 ===
 
 This structure is only present if the count byte for it in the header of the file is non zero. It is a array of the following structure:
 
@@ -197,8 +190,8 @@ typedef struct {
 } rdt_offset10_t;
 
 The tim_offset is an offset in the file to an embedded TIM image. The other is an offset to an unknown structure
-[edit]
-Offset 11
+
+=== Offset 11 ===
 
 First, there is an 'unsigned short' which is the number of items in the array that follows:
 
@@ -206,8 +199,7 @@ typedef struct {
   short unknown0[6];
 } rdt_offset11elt_t;
 
-[edit]
-Offset 12
+=== Offset 12 ===
 
 First, there is an unsigned long, which is the number of elements in the array that follows it:
 
@@ -216,14 +208,13 @@ typedef struct {
   short unknown1[4];
 } rdt_offset12elt_t;
 
-[edit]
-Offset 13, Texts (Language 1)
+=== Offset 13, Texts (Language 1) ===
 
 First, you have an arrays of 'unsigned short', which are relative offsets to the beginning of this object. So the number of items is the first offset/2 (if we are lucky that the first offset always has the lowest value).
 
 It contains the texts for cutscenes, dialogs, examining objects. Japanese text is stored at this offset (when available), else it contains the Western language text (and offset 14 is 0 in this case, thus meaning no text).
-[edit]
-Offset 14, Texts (Language 2)
+
+=== Offset 14, Texts (Language 2) ===
 
 Same structure as offset 13.
 
@@ -250,8 +241,8 @@ There are also some formatting codes:
 0xfe: end text
 
 You can see the extra special characters in the file common/datu/font0.adt or common/datu/font0.tim.
-[edit]
-Offset 16, initialization script for room
+
+=== Offset 16, initialization script for room ===
 
 This is the initialization script for the room. It starts with an array of unsigned short, giving offset to each function of the script. Thus, the first offset listed / 2 gives you the number of functions in the script. Then follows the script, in bytecode-style.
 [edit]
@@ -1265,8 +1256,8 @@ Array number	Bit	Description
 Offset 17, execution script for room
 
 This script is run regularly to update stuff in current room. It follows same structure as the one at offset 16.
-[edit]
-Offset 18
+
+=== Offset 18 ===
 
 This location contains the list of animations used for a given room. For example, the fire animation when you start the game.
 
@@ -1279,8 +1270,7 @@ typedef struct {
   char anim_id[8]; 
 } rdt_anim_list_t;
 
-[edit]
-Offset18, animations
+==== Offset18, animations ====
 
 Each animation starts with this header:
 
@@ -1292,8 +1282,7 @@ typedef struct {
   unsigned short unknown;
 } rdt_anim_header_t;
 
-[edit]
-Offset18, animation steps
+==== Offset18, animation steps ====
 
 Following this header there is an array of 'num_frames' objects.
 
@@ -1302,8 +1291,7 @@ typedef struct {
   char unknown0[7];
 } rdt_anim_steps_t;
 
-[edit]
-Offset18, animation sprites
+==== Offset18, animation sprites ====
 
 And following this one is an array of 'num_sprites' sprites.
 
@@ -1313,8 +1301,8 @@ typedef struct {
 } rdt_anim_sprites_t;
 
 x and y are top-left position of sprite in TIM image. Offset x,y are signed values to the center of the sprite, to offset the part of image correctly in the animation buffer.
-[edit]
-Offset18, unknown block
+
+==== Offset18, unknown block ====
 
 Now we have a header for the following data, which seems to hold some relative offsets:
 
@@ -1331,7 +1319,7 @@ Finally, there is the byte-length of the total block.
 unsigned long block_length;
 
 Now you are ready to process next block;
-[edit]
-Offset 20
+
+=== Offset 20 ===
 
 Here lies a list of TIM image files that contains images to be used for animations. Each TIM image holds all image steps of a given animation. 
