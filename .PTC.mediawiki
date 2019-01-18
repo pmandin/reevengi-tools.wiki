@@ -1,4 +1,3 @@
-[[Category:File format|P]]
 == Games ==
 This file format is is nothing more than a raw, uncompressed pixmap in RGB format. It's been used at least by the PC version of [[Resident Evil]].
 
