@@ -1,4 +1,3 @@
-[[Category:File format|E]]
 == Games ==
 
 The '''.EMW''' file format is used by [[Resident Evil]]. It contains data related to player model.
