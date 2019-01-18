@@ -1,10 +1,12 @@
- Games
+== Games ==
 
 The .DO2 file format is used by Resident Evil 2 to store the animation of door, when the player changes room.
-Structure
+
+== Structure ==
 
 The values are stored in Little-Endian order.
-Header
+
+== Header ==
 
 - TODO -
 File/section 0, embedded VAB file
@@ -15,4 +17,4 @@ File/section 1, 3D model for animation
 - TODO -
 File/section 2, embedded TIM file
 
-See .TIM for further information. 
+See [[.TIM]] for further information. 
