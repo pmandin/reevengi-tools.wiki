@@ -165,6 +165,7 @@ This array has a variable length. The list is terminated with 0xffffffff value f
 
 The first zone listed for a camera switch, with cam1=0 has a different purpose, and must be ignored for a camera switch. For example, you can have two (1,0,...) zones listed for a cam switch from 1 to 0. Only the second is the real camera switch.
 
+<pre><nowiki>
 typedef struct {
   unsigned short const0; /* 0xff01 */
   unsigned char cam0;
@@ -174,11 +175,13 @@ typedef struct {
   short x3,y3;
   short x4,y4;
 } rdt_camera_switch_t;
+</nowiki></pre>
 
 === Offset 9, lights ===
 
 Up to 3 lights can be defined for each camera. The first 2 are stored in the file, and the remaining one can be defined in-game by the game scripts.
 
+<pre><nowiki>
 typedef struct {
 	unsigned char r,g,b;
 } rdt_light_color_t;
@@ -196,15 +199,18 @@ typedef struct {
 } rdt_light_t;
 
 rdt_light_t lights[num_cameras];
+</nowiki></pre>
 
 === Offset 10 ===
 
 This structure is only present if the count byte for it in the header of the file is non zero. It is a array of the following structure:
 
+<pre><nowiki>
 typedef struct {
   unsigned long tim_offset;
   unsigned long unk_offset;
 } rdt_offset10_t;
+</nowiki></pre>
 
 The tim_offset is an offset in the file to an embedded TIM image. The other is an offset to an unknown structure
 
@@ -212,18 +218,22 @@ The tim_offset is an offset in the file to an embedded TIM image. The other is a
 
 First, there is an 'unsigned short' which is the number of items in the array that follows:
 
+<pre><nowiki>
 typedef struct {
   short unknown0[6];
 } rdt_offset11elt_t;
+</nowiki></pre>
 
 === Offset 12 ===
 
 First, there is an unsigned long, which is the number of elements in the array that follows it:
 
+<pre><nowiki>
 typedef struct {
   unsigned long unknown0;
   short unknown1[4];
 } rdt_offset12elt_t;
+</nowiki></pre>
 
 === Offset 13, Texts (Language 1) ===
 
@@ -239,23 +249,27 @@ This time, it holds the encoded text in some Western language (if the one in off
 
 Conversion table, from byte to ASCII value:
 
+<pre><nowiki>
 0x00-0x0f: " .___()_____0123"
 0x10-0x1f: "456789:_,"!?_ABC"
 0x20-0x2f: "DEFGHIJKLMNOPQRS"
 0x30-0x3f: "TUVWXYZ[/]'-_abc"
 0x40-0x4f: "defghijklmnopqrs"
 0x50-0x5f: "tuvwxyz_________"
+</nowiki></pre>
 
 Note: not all characters have been found (i.e. the ones with '_').
 Codes above 0x57 may also be different given the language, for characters with trema, accents and the like.
 There are also some formatting codes:
 
+<pre><nowiki>
 0xf3: ?
 0xfa: start text, followed by an unknown byte
 0xfb: Yes/No question
 0xfc: carriage return
 0xfd: ?, followed by unknown byte
 0xfe: end text
+</nowiki></pre>
 
 You can see the extra special characters in the file common/datu/font0.adt or common/datu/font0.tim.
 
@@ -1207,8 +1221,8 @@ Check if player has a given item, and remove it from inventory if this is the ca
 0x8c	Nop	8
 0x8d	?	24	Related to room object list
 0x8e	?	24	Related to enemies
-[edit]
-Variables
+
+==== Variables ====
 
 Instructions 0x23 to 0x27 use 16 bits variables.
 Number	Description
@@ -1269,8 +1283,8 @@ Array number	Bit	Description
 	0x09	room2040: Set if player used cord on shutter.
 	0x0a	room20f0: Set if player used cord on shutter.
 	0x11	room1030: Set if player encounters Brad (for next game ?).
-[edit]
-Offset 17, execution script for room
+
+=== Offset 17, execution script for room ===
 
 This script is run regularly to update stuff in current room. It follows same structure as the one at offset 16.
 
