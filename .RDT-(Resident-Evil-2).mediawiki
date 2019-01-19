@@ -262,1451 +262,953 @@ You can see the extra special characters in the file common/datu/font0.adt or co
 === Offset 16, initialization script for room ===
 
 This is the initialization script for the room. It starts with an array of unsigned short, giving offset to each function of the script. Thus, the first offset listed / 2 gives you the number of functions in the script. Then follows the script, in bytecode-style.
+[edit]
+0x00-0x0f
+Byte	Instruction	Length	Description
+0x00	Nop	1
+0x01	Evt_end	2	
 
-{|
-!Byte!!Instruction!!Length!!Description
-|-
-|0x00||Nop||-||description
-<pre><nowiki>
 typedef struct {
-	Uint8	opcode;
-} script_inst_nop_t;
-</nowiki></pre>
-|-
-|0x01||Evt_end||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-} script_inst_evt_end_t;
-</nowiki></pre>
-|-
-|0x02||Evt_next||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_evt_next_t;
-</nowiki></pre>
-|-
-|0x03||Evt_chain||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint8	unknown1;
-	Uint8	event;
-} script_inst_evt_chain_t;
-</nowiki></pre>
-|-
-|0x04||Evt_exec||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	cond;
-	Uint8	ex_opcode;
-	Uint8	event;
-} script_inst_evt_exec_t;
-</nowiki></pre>
-|-
-|0x05||Evt_kill||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	event;
-} script_inst_evt_kill_t;
-</nowiki></pre>
-|-
-|0x06||Ifel_ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	block_length;
-} script_inst_ifel_ck_t;
-</nowiki></pre>
-|-
-|0x07||Else_ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	block_length;
-} script_inst_else_ck_t;
-</nowiki></pre>
-|-
-|0x08||Endif||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_endif_t;
-</nowiki></pre>
-|-
-|0x09||Sleep||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	count;
-} script_inst_sleep_t;
-</nowiki></pre>
-|-
-|0x0a||Sleeping||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	count_lo;
-	Uint8	count_hi;
-} script_inst_sleeping_t;
-</nowiki></pre>
-|-
-|0x0b||Wsleep||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_wsleep_t;
-</nowiki></pre>
-|-
-|0x0c||Wsleeping||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_wsleeping_t;
-</nowiki></pre>
-|-
-|0x0d||For||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	block_length;
-	Uint16	count;
-} script_inst_for_t;
-</nowiki></pre>
-|-
-|0x0e||Next||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-} script_inst_next_t;
-</nowiki></pre>
-|-
-|0x0f||While||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	block_length;
-} script_inst_while_t;
-</nowiki></pre>
-|-
-|0x10||Ewhile||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-} script_inst_ewhile_t;
-</nowiki></pre>
-|-
-|0x11||Do||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	block_length;
-} script_inst_do_t;
-</nowiki></pre>
-|-
-|0x12||Edwhile||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	block_length;
-} script_inst_edwhile_t;
-</nowiki></pre>
-|-
-|0x13||Switch||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	varw;
-	Uint16	block_length;
-} script_inst_switch_t;
-</nowiki></pre>
-|-
-|0x14||Case||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	block_length;
-	Uint16	value;
-} script_inst_case_t;
-</nowiki></pre>
-|-
-|0x15||Default||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-} script_inst_default_t;
-</nowiki></pre>
-|-
-|0x16||Eswitch||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-} script_inst_eswitch_t;
-</nowiki></pre>
-|-
-|0x17||Goto||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint8	unknown1;
-	Uint8	unknown2;
-	Sint16	rel_offset;
-} script_inst_goto_t;
-</nowiki></pre>
-|-
-|0x18||Gosub||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	event;
-} script_inst_gosub_t;
-</nowiki></pre>
-|-
-|0x19||Return||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-} script_inst_return_t;
-</nowiki></pre>
-|-
-|0x1a||Break||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-} script_inst_break_t;
-</nowiki></pre>
-|-
-|0x1b||For2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint16	unknown2;
-} script_inst_for2_t;
-</nowiki></pre>
-|-
-|0x1c||Break_point||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_break_point_t;
-</nowiki></pre>
-|-
-|0x1d||Work_copy||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	varw;
-	Uint8	offset;
-	Uint8	size;
-} script_inst_work_copy_t;
-</nowiki></pre>
-|-
-|0x1e||Nop1E||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_nop1e_t;
-</nowiki></pre>
-|-
-|0x1f||Nop1F||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_nop1f_t;
-</nowiki></pre>
-|-
-|0x20||Nop20||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_nop20_t;
-</nowiki></pre>
-|-
-|0x21||Ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	array;
-	Uint8	bit;
-	Uint8	value;
-} script_inst_ck_t;
-</nowiki></pre>
-|-
-|0x22||Set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	array;
-	Uint8	bit;
-	Uint8	operation;
-} script_inst_set_t;
-</nowiki></pre>
-|-
-|0x23||Cmp||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint8	varw;
-	Uint8	compare;
-	Uint16	value;
-} script_inst_cmp_t;
-</nowiki></pre>
-|-
-|0x24||Save||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	varw;
-	Sint16	value;
-} script_inst_save_t;
-</nowiki></pre>
-|-
-|0x25||Copy||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	varw_dst;
-	Uint8	varw_src;
-} script_inst_copy_t;
-</nowiki></pre>
-|-
-|0x26||Calc||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint8	operation;
-	Uint8	varw;
-	Uint16	value;
-} script_inst_calc_t;
-</nowiki></pre>
-|-
-|0x27||Calc2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	operation;
-	Uint8	varw;
-	Uint8	src;
-} script_inst_calc2_t;
-</nowiki></pre>
-|-
-|0x28||Sce_rnd||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_sce_rnd_t;
-</nowiki></pre>
-|-
-|0x29||Cut_chg||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	camera;
-} script_inst_cut_chg_t;
-</nowiki></pre>
-|-
-|0x2a||Cut_old||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_cut_old_t;
-</nowiki></pre>
-|-
-|0x2b||Message_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint8	id;
-	Uint8	unknown1;
-	Uint8	unknown2;
-	Uint8	unknown3;
-} script_inst_message_on_t;
-</nowiki></pre>
-|-
-|0x2c||Aot_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-	Uint8	type;
-	Uint8	trigger;
-	Uint16	unknown0;
-	Sint16	x;
-	Sint16	z;
-	Sint16	w;
-	Sint16	h;
-	aot_params_u	aot_params;
-} script_inst_aot_set_t;
-</nowiki></pre>
-|-
-|0x2d||Obj_model_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Uint8	tex_ctr;
-	Uint8	wait;
-	Uint8	pattern;
-	Uint8	nFloor;
-	Uint8	Super;
-	Uint8	type;
-	Uint16	set_flg;
-	Uint16	be_flg;
-	Uint16	attribute;
-	Sint16	x;
-	Sint16	y;
-	Sint16	z;
-	Sint16	cdir_x;
-	Sint16	cdir_y;
-	Sint16	cdir_z;
-	Sint16	offset_x;
-	Sint16	offset_y;
-	Sint16	offset_z;
-	Sint16	size_x;
-	Sint16	size_y;
-	Sint16	size_z;
-} script_inst_obj_model_set_t;
-</nowiki></pre>
-|-
-|0x2e||Work_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	component;
-	Uint8	index;
-} script_inst_work_set_t;
-</nowiki></pre>
-|-
-|0x2f||Speed_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	component;
-	Sint16	value;
-} script_inst_speed_set_t;
-</nowiki></pre>
-|-
-|0x30||Add_speed||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_add_speed_t;
-</nowiki></pre>
-|-
-|0x31||Add_aspeed||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_add_aspeed_t;
-</nowiki></pre>
-|-
-|0x32||Pos_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Sint16	x;
-	Sint16	y;
-	Sint16	z;
-} script_inst_pos_set_t;
-</nowiki></pre>
-|-
-|0x33||Dir_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Sint16	cdir_x;
-	Sint16	cdir_y;
-	Sint16	cdir_z;
-} script_inst_dir_set_t;
-</nowiki></pre>
-|-
-|0x34||Member_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Sint16	value;
-} script_inst_member_set_t;
-</nowiki></pre>
-|-
-|0x35||Member_set2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Uint8	varw;
-} script_inst_member_set2_t;
-</nowiki></pre>
-|-
-|0x36||Se_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint16	unknown2;
-	Sint16	x;
-	Sint16	y;
-	Sint16	z;
-} script_inst_se_on_t;
-</nowiki></pre>
-|-
-|0x37||Sca_id_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_sca_id_set_t;
-</nowiki></pre>
-|-
-|0x38||Flr_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Uint8	unknown0;
-} script_inst_flr_set_t;
-</nowiki></pre>
-|-
-|0x39||Dir_ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint16	unknown2;
-	Uint16	unknown3;
-} script_inst_dir_ck_t;
-</nowiki></pre>
-|-
-|0x3a||Sce_espr_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint8	unknown0[4];
-	Sint16	dir;
-	Sint16	x;
-	Sint16	y;
-	Sint16	z;
-	Uint16	unknown3;
-} script_inst_sce_espr_on_t;
-</nowiki></pre>
-|-
-|0x3b||Door_aot_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-	Uint8	type;
-	Uint8	trigger;
-	Uint16	unknown0;
-	Sint16	x;
-	Sint16	z;
-	Sint16	w;
-	Sint16	h;
-	Sint16	next_x;
-	Sint16	next_y;
-	Sint16	next_z;
-	Sint16	next_dir;
-	Uint8	next_stage;
-	Uint8	next_room;
-	Uint8	next_camera;
-	Uint8	unknown1;
-	Uint8	door_type;
-	Uint8	door_lock;
-	Uint8	unknown2;
-	Uint8	door_locked;
-	Uint8	door_key;
-	Uint8	unknown3;
-} script_inst_door_aot_set_t;
-</nowiki></pre>
-|-
-|0x3c||Cut_auto||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	screen;
-} script_inst_cut_auto_t;
-</nowiki></pre>
-|-
-|0x3d||Member_copy||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	varw;
-	Uint8	id;
-} script_inst_member_copy_t;
-</nowiki></pre>
-|-
-|0x3e||Member_cmp||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint8	unknown1;
-	Uint8	compare;
-	Sint16	value;
-} script_inst_member_cmp_t;
-</nowiki></pre>
-|-
-|0x3f||Plc_motion||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_plc_motion_t;
-</nowiki></pre>
-|-
-|0x40||Plc_dest||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint8	unknown0;
-	Uint8	unknown1;
-	Sint16	x;
-	Sint16	z;
-} script_inst_plc_dest_t;
-</nowiki></pre>
-|-
-|0x41||Plc_neck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1[4];
-} script_inst_plc_neck_t;
-</nowiki></pre>
-|-
-|0x42||Plc_ret||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_plc_ret_t;
-</nowiki></pre>
-|-
-|0x43||Plc_flg||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_plc_flg_t;
-</nowiki></pre>
-|-
-|0x44||Sce_em_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint8	aot;
-	Uint8	id;
-	Uint8	type;
-	Uint8	status;
-	Uint8	nFloor;
-	Uint8	Sound_flg;
-	Uint8	Model_type;
-	Uint8	Em_set_flg;
-	Sint16	x;
-	Sint16	y;
-	Sint16	z;
-	Sint16	cdir_y;
-	Uint16	Motion;
-	Uint16	Ctr_flg;
-} script_inst_sce_em_set_t;
-</nowiki></pre>
-|-
-|0x45||Col_chg_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint8	unknown2;
-} script_inst_col_chg_set_t;
-</nowiki></pre>
-|-
-|0x46||Aot_reset||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-	Uint8	type;
-	Uint8	trigger;
-	aot_params_u	aot_params;
-} script_inst_aot_reset_t;
-</nowiki></pre>
-|-
-|0x47||Aot_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-} script_inst_aot_on_t;
-</nowiki></pre>
-|-
-|0x48||Super_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-} script_inst_super_set_t;
-</nowiki></pre>
-|-
-|0x49||Super_reset||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-} script_inst_super_reset_t;
-</nowiki></pre>
-|-
-|0x4a||Plc_gun||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-} script_inst_plc_gun_t;
-</nowiki></pre>
-|-
-|0x4b||Cut_replace||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	camera0;
-	Uint8	camera1;
-} script_inst_cut_replace_t;
-</nowiki></pre>
-|-
-|0x4c||Sce_espr_kill||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	anim0;
-	Uint8	anim1;
-	Uint8	anim2;
-	Uint8	anim3;
-} script_inst_sce_espr_kill_t;
-</nowiki></pre>
-|-
-|0x4d||4D||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-	Uint32	unknown5;
-	Uint16	unknown6;
-} script_inst_4d_t;
-</nowiki></pre>
-|-
-|0x4e||Item_aot_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-	Uint8	type;
-	Uint8	trigger;
-	Uint16	unknown0;
-	Sint16	x;
-	Sint16	z;
-	Uint16	w;
-	Uint16	h;
-	Uint16	item;
-	Uint16	amount;
-	Uint16	unknown1;
-	Uint16	unknown2;
-} script_inst_item_aot_set_t;
-</nowiki></pre>
-|-
-|0x4f||Sce_key_ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_sce_key_ck_t;
-</nowiki></pre>
-|-
-|0x50||Sce_trg_ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_sce_trg_ck_t;
-</nowiki></pre>
-|-
-|0x51||Sce_bgm_control||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint8	unknown1;
-	Uint8	unknown2;
-	Uint8	unknown3;
-	Uint8	unknown4;
-} script_inst_sce_bgm_control_t;
-</nowiki></pre>
-|-
-|0x52||Sce_espr_control||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint16	unknown2;
-} script_inst_sce_espr_control_t;
-</nowiki></pre>
-|-
-|0x53||Sce_fade_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint16	unknown2;
-} script_inst_sce_fade_set_t;
-</nowiki></pre>
-|-
-|0x54||Sce_espr3d_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1[3];
-	Sint16	x;
-	Sint16	y;
-	Sint16	z;
-	Uint16	unknown2[4];
-} script_inst_sce_espr3d_on_t;
-</nowiki></pre>
-|-
-|0x55||Member_calc||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	operation;
-	Uint16	unknown0;
-	Uint16	value;
-} script_inst_member_calc_t;
-</nowiki></pre>
-|-
-|0x56||Member_calc2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	operation;
-	Uint8	value;
-	Uint8	id;
-} script_inst_member_calc2_t;
-</nowiki></pre>
-|-
-|0x57||Sce_bgmtbl_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-} script_inst_sce_bgmtbl_set_t;
-</nowiki></pre>
-|-
-|0x58||Plc_rot||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_plc_rot_t;
-</nowiki></pre>
-|-
-|0x59||Xa_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Sint16	value;
-} script_inst_xa_on_t;
-</nowiki></pre>
-|-
-|0x5a||Weapon_chg||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-} script_inst_weapon_chg_t;
-</nowiki></pre>
-|-
-|0x5b||Plc_cnt||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown;
-} script_inst_plc_cnt_t;
-</nowiki></pre>
-|-
-|0x5c||Sce_shake_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Sint8	x;
-	Sint8	y;
-} script_inst_sce_shake_on_t;
-</nowiki></pre>
-|-
-|0x5d||Mizu_div_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-} script_inst_mizu_div_set_t;
-</nowiki></pre>
-|-
-|0x5e||Keep_Item_ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-} script_inst_keep_item_ck_t;
-</nowiki></pre>
-|-
-|0x5f||Xa_vol||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-} script_inst_xa_vol_t;
-</nowiki></pre>
-|-
-|0x60||Kage_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	component;
-	Uint8	index;
-	Uint8	unknown0[3];
-	Uint16	unknown1[4];
-} script_inst_kage_set_t;
-</nowiki></pre>
-|-
-|0x61||Cut_be_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_cut_be_set_t;
-</nowiki></pre>
-|-
-|0x62||Sce_Item_lost||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-} script_inst_sce_item_lost_t;
-</nowiki></pre>
-|-
-|0x63||Plc_gun_eff||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_plc_gun_eff_t;
-</nowiki></pre>
-|-
-|0x64||Sce_espr_on2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-} script_inst_sce_espr_on2_t;
-</nowiki></pre>
-|-
-|0x65||Sce_espr_kill2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-} script_inst_sce_espr_kill2_t;
-</nowiki></pre>
-|-
-|0x66||Plc_stop||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_plc_stop_t;
-</nowiki></pre>
-|-
-|0x67||Aot_set_4p||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-	Uint8	type;
-	Uint8	trigger;
-	Uint16	unknown0;
-	Sint16	x0;
-	Sint16	z0;
-	Sint16	x1;
-	Sint16	z1;
-	Sint16	x2;
-	Sint16	z2;
-	Sint16	x3;
-	Sint16	z3;
-	aot_params_u	aot_params;
-} script_inst_aot_set_4p_t;
-</nowiki></pre>
-|-
-|0x68||Door_aot_set_4p||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-	Uint8	type;
-	Uint8	trigger;
-	Uint16	unknown0;
-	Sint16	x0;
-	Sint16	z0;
-	Sint16	x1;
-	Sint16	z1;
-	Sint16	x2;
-	Sint16	z2;
-	Sint16	x3;
-	Sint16	z3;
-	Sint16	next_x;
-	Sint16	next_y;
-	Sint16	next_z;
-	Sint16	next_dir;
-	Uint8	next_stage;
-	Uint8	next_room;
-	Uint8	next_camera;
-	Uint8	unknown1;
-	Uint8	door_type;
-	Uint8	door_lock;
-	Uint8	unknown2;
-	Uint8	door_locked;
-	Uint8	door_key;
-	Uint8	unknown3;
-} script_inst_door_aot_set_4p_t;
-</nowiki></pre>
-|-
-|0x69||Item_aot_set_4p||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	aot;
-	Uint8	type;
-	Uint8	trigger;
-	Uint16	unknown0;
-	Sint16	x0;
-	Sint16	z0;
-	Sint16	x1;
-	Sint16	z1;
-	Sint16	x2;
-	Sint16	z2;
-	Sint16	x3;
-	Sint16	z3;
-	Uint16	item;
-	Uint16	amount;
-	Uint16	unknown1[2];
-} script_inst_item_aot_set_4p_t;
-</nowiki></pre>
-|-
-|0x6a||Light_pos_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint8	id;
-	Uint8	param;
-	Sint16	value;
-} script_inst_light_pos_set_t;
-</nowiki></pre>
-|-
-|0x6b||Light_kido_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Uint16	range;
-} script_inst_light_kido_set_t;
-</nowiki></pre>
-|-
-|0x6c||Rbj_reset||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_rbj_reset_t;
-</nowiki></pre>
-|-
-|0x6d||Sce_scr_move||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint16	y;
-} script_inst_sce_scr_move_t;
-</nowiki></pre>
-|-
-|0x6e||Parts_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint16	unknown2;
-} script_inst_parts_set_t;
-</nowiki></pre>
-|-
-|0x6f||Movie_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-} script_inst_movie_on_t;
-</nowiki></pre>
-|-
-|0x70||Splc_ret||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_splc_ret_t;
-</nowiki></pre>
-|-
-|0x71||Splc_sce||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_splc_sce_t;
-</nowiki></pre>
-|-
-|0x72||Super_on||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-} script_inst_super_on_t;
-</nowiki></pre>
-|-
-|0x73||Mirror_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-} script_inst_mirror_set_t;
-</nowiki></pre>
-|-
-|0x74||Sce_fade_adjust||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_sce_fade_adjust_t;
-</nowiki></pre>
-|-
-|0x75||Sce_espr3d_on2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-	Uint32	unknown5;
-	Uint16	unknown6;
-} script_inst_sce_espr3d_on2_t;
-</nowiki></pre>
-|-
-|0x76||Sce_Item_get||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Uint8	amount;
-} script_inst_sce_item_get_t;
-</nowiki></pre>
-|-
-|0x77||Sce_line_start||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-} script_inst_sce_line_start_t;
-</nowiki></pre>
-|-
-|0x78||Sce_line_main||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Sint16	unknown1;
-	Uint16	unknown2;
-} script_inst_sce_line_main_t;
-</nowiki></pre>
-|-
-|0x79||Sce_line_end||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_sce_line_end_t;
-</nowiki></pre>
-|-
-|0x7a||Sce_parts_bomb||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-} script_inst_sce_parts_bomb_t;
-</nowiki></pre>
-|-
-|0x7b||Sce_parts_down||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-} script_inst_sce_parts_down_t;
-</nowiki></pre>
-|-
-|0x7c||Light_color_set||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Uint8	r;
-	Uint8	g;
-	Uint8	b;
-	Uint8	dummy;
-} script_inst_light_color_set_t;
-</nowiki></pre>
-|-
-|0x7d||Light_pos_set2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	camera;
-	Uint8	id;
-	Uint8	param;
-	Sint16	value;
-} script_inst_light_pos_set2_t;
-</nowiki></pre>
-|-
-|0x7e||Light_kido_set2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy;
-	Uint8	camera;
-	Uint8	id;
-	Uint16	range;
-} script_inst_light_kido_set2_t;
-</nowiki></pre>
-|-
-|0x7f||Light_color_set2||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	camera;
-	Uint8	id;
-	Uint8	r;
-	Uint8	g;
-	Uint8	b;
-} script_inst_light_color_set2_t;
-</nowiki></pre>
-|-
-|0x80||Se_vol||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-} script_inst_se_vol_t;
-</nowiki></pre>
-|-
-|0x81||81||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	compare;
-	Uint8	value;
-} script_inst_81_t;
-</nowiki></pre>
-|-
-|0x82||82||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint8	unknown1;
-} script_inst_82_t;
-</nowiki></pre>
-|-
-|0x83||83||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_83_t;
-</nowiki></pre>
-|-
-|0x84||84||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-} script_inst_84_t;
-</nowiki></pre>
-|-
-|0x85||85||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint16	unknown2;
-} script_inst_85_t;
-</nowiki></pre>
-|-
-|0x86||Poison_ck||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_poison_ck_t;
-</nowiki></pre>
-|-
-|0x87||Poison_clr||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_poison_clr_t;
-</nowiki></pre>
-|-
-|0x88||Sce_Item_ck_Lost||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	id;
-	Uint8	unknown0;
-} script_inst_sce_item_ck_lost_t;
-</nowiki></pre>
-|-
-|0x89||89||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-} script_inst_89_t;
-</nowiki></pre>
-|-
-|0x8a||Nop8A||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy[5];
-} script_inst_nop8a_t;
-</nowiki></pre>
-|-
-|0x8b||Nop8B||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy[5];
-} script_inst_nop8b_t;
-</nowiki></pre>
-|-
-|0x8c||Nop8C||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	dummy[7];
-} script_inst_nop8c_t;
-</nowiki></pre>
-|-
-|0x8d||8D||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-	Uint32	unknown5;
-	Uint32	unknown6;
-} script_inst_8d_t;
-</nowiki></pre>
-|-
-|0x8e||8E||-||description
-<pre><nowiki>
-typedef struct {
-	Uint8	opcode;
-	Uint8	unknown0;
-	Uint16	unknown1;
-	Uint32	unknown2;
-	Uint32	unknown3;
-	Uint32	unknown4;
-	Uint32	unknown5;
-	Uint32	unknown6;
-} script_inst_8e_t;
-</nowiki></pre>
-|}
+	unsigned char opcode;	/* 0x01 */
+	unsigned char ret_value;
+} script_return_t;
 
-==== Variables ====
+Exit current function and return a value.
+0x02	Evt_next	1	Wait for any player input (for example to answer a Yes/No question), before executing further script instructions.
+0x03	Evt_chain	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x03 */
+	unsigned char unknown[2];
+	unsigned char num_func;	/* Function number */
+} script_inst03_t;
+
+Reinitialize script execution data before executing new function ?
+0x04	Evt_exec	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x04 */
+	unsigned char condition;	/* Bitmask of conditions to execute instruction */
+	unsigned char inst_byte0;	/* Two-byte script instruction */
+	unsigned char inst_byte1;
+} script_evtexec_t;
+
+This instruction will execute the embedded two-byte instruction if the condition is true. When condition is 0xff, instruction is executed whenever there is a camera switch. Several instructions can be defined to be called when condition is true.
+0x05	Evt_kill	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x05 */
+	unsigned char index;	/* Index in array, of element to clear */
+} script_inst05_t;
+
+Clear element in indexed array.
+0x06	Ifel_ck	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x06 */
+	unsigned char dummy;
+	unsigned short block_length;
+} script_if_t;
+
+This structure is followed by one or several conditions for the if (condition) instruction. Any condition evaluated to false will end the if () block.
+0x07	Else_ck	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x07 */
+	unsigned char dummy;
+	unsigned short block_length;
+} script_else_t;
+
+Note: it's either IF/ENDIF, or IF/ELSE; there is no IF/ELSE/ENDIF sequence.
+0x08	Endif	2
+0x09	Sleep	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x09 */
+	unsigned char dummy;	/* 0x0a */
+	unsigned short count;	/* Cycles to sleep */
+} script_sleep_init_t;
+
+Initialize sleep counter. In the bytecode, you will find bytes 09 0a NN NN, and the script will only add 1 to current bytecode position for instruction 0x09, to get to instruction 0x0a, and process the sleep loop.
+0x0a	Sleeping	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x0a */
+	unsigned short count;	/* Cycles to sleep */
+} script_sleep_loop_t;
+
+Process sleep loop.
+0x0b	Wsleep	1
+0x0c	Wsleeping	1
+0x0d	For	6	
+
+typedef struct {
+	unsigned char opcode; /* 0x0d */
+	unsigned char dummy;
+	unsigned short block_length;
+	unsigned short count;
+} script_for_t;
+
+Execute instructions inside the 'block_length' block of instruction, 'count' times.
+0x0e	Next	2
+0x0f	While	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x0f */
+	unsigned char dummy;
+	unsigned short block_length;
+} script_begin_while_t;
+
+Begin a while/wend loop, followed by condition.
+[edit]
+0x10-0x1f
+Byte	Instruction	Length	Description
+0x10	Ewhile	2	
+
+typedef struct {
+	unsigned char opcode; /* 0x10 */
+	unsigned char dummy;
+} script_end_while_t;
+
+End of while/wend loop.
+0x11	Do	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x11 */
+	unsigned char dummy;
+	unsigned short block_length;
+} script_do_t;
+
+Define a DO/WHILE loop block. block_length also contains the condition of the WHILE.
+0x12	Edwhile	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x12 */
+	unsigned char block_len;	/* Either dummy, or length of following condition block */
+} script_while_t;
+
+0x13	Switch	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x13 */
+	unsigned char dummy;
+	unsigned short block_length;
+} script_begin_switch_t;
+
+Start of switch block.
+0x14	Case	6	
+
+typedef struct {
+	unsigned char opcode; /* 0x14 */
+	unsigned char dummy;
+	unsigned short block_length;
+	unsigned short count;
+} script_case_t;
+
+Case statement of a switch block
+0x15	Default	2	
+
+typedef struct {
+	unsigned char opcode; /* 0x15 */
+	unsigned char dummy;
+} script_default_t;
+
+Default case statement of a switch block
+0x16	Eswitch	2	
+
+typedef struct {
+	unsigned char opcode; /* 0x16 */
+	unsigned char dummy;
+} script_end_switch_t;
+
+End of switch block.
+0x17	Goto	6	
+
+typedef struct {
+	unsigned char opcode; /* 0x17 */
+	unsigned char unknown[2];
+	unsigned char dummy;
+	short rel_jump;
+} script_goto_t;
+
+Relative jump, next instruction is thus current position+rel_jump value.
+0x18	Gosub	2	
+
+typedef struct {
+	unsigned char opcode; /* 0x18 */
+	unsigned char func_number; /* Function number of the script to call */
+} script_call_t;
+
+0x19	Return	2	Seems like a switch() instruction. It's a jump to another instruction, which target location is read from an internal table. Could also be 'continue' statement.
+0x1a	Break	2	
+
+typedef struct {
+	unsigned char opcode; /* 0x1a */
+	unsigned char dummy;
+} script_break_t;
+
+Exit current instruction block.
+0x1b	For2	6
+0x1c	Break_point	1
+0x1d	Work_copy	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x1d */
+	unsigned char varw; /* Variable for source value */
+	unsigned char offset; /* Offset in script (relative to start of next instruction) */
+	unsigned char flag; /* 0: byte, 1:word */
+} script_chg_script_t;
+
+Change a value (byte or word) in the script, at the relative offset given in the instruction.
+0x1e	Nop	1
+0x1f	Nop	1
+[edit]
+0x20-0x2f
+Byte	Instruction	Length	Description
+0x20	Nop	1
+0x21	Ck	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x21 */
+	unsigned char bit_array;	/* Index of array of bits to use (see end of section) */
+	unsigned char number;	/* Bit number to check */
+	unsigned char value;	/* Value to compare (0 or 1) */
+} script_bittest_t;
+
+Test bit in array.
+0x22	Set	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x22 */
+	unsigned char bit_array;	/* Index of array of bits to use (see end of section) */
+	unsigned char number;	/* Bit number to check */
+	unsigned char op_chg;	/* Operation on bit */
+				/* 0x00: CLEAR */
+				/* 0x01: SET */
+				/* 0x02-0x06: INVALID */
+				/* 0x07: CHANGE */
+} script_bitchg_t;
+
+Change bit in array.
+0x23	Cmp	6	
+
+typedef struct {
+	unsigned char opcode; /* 0x23 */
+	unsigned char dummy;
+	unsigned char index;	/* Index in array */
+	unsigned char compare;	/* Compare function */
+				/* 0: EQ */
+				/* 1: GT */
+				/* 2: GE */
+				/* 3: LT */
+				/* 4: LE */
+				/* 5: NE */
+				/* 6: ? */
+	short value;	/* Value to compare against */
+} script_cmp_varw_t;
+
+Compare a value against one in an internal array.
+0x24	Save	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x24 */
+	unsigned char index;	/* Index of source variable */
+	short value;	/* New value of variable */
+} script_set_varw_t;
+
+Set a value for variable.
+0x25	Copy	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x25 */
+	unsigned char dst;	/* Index of destination variable */
+	unsigned char src;	/* Index of source variable */
+} script_copy_varw_t;
+
+Copy a word from source variable to destination variable
+0x26	Calc	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x26 */
+	unsigned char dummy;
+	unsigned char op;	/* 0x00: ADD, 0x01:SUB, 0x02:MUL, 0x03:DIV */
+				/* 0x04: MOD, 0x05:OR, 0x06:AND, 0x07:XOR */
+				/* 0x08: NOT, 0x09:LSL, 0x0a:LSR, 0x0b:ASR */
+	unsigned char varw;	/* Index of variable */
+	short value;	/* Parameter for operation */
+} script_op_varw_imm_t;
+
+Operation on a variable, using immediate value.
+0x27	Calc2	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x27 */
+	unsigned char op;	/* 0x00: ADD, 0x01:SUB, 0x02:MUL, 0x03:DIV */
+				/* 0x04: MOD, 0x05:OR, 0x06:AND, 0x07:XOR */
+				/* 0x08: NOT, 0x09:LSL, 0x0a:LSR, 0x0b:ASR */
+	unsigned char varw;	/* Index of variable */
+	unsigned char srcw;	/* Variable to use as parameter for operation */
+} script_op_varw_t;
+
+Operation on a variable, using other variable as parameter.
+0x28	Sce_rnd	1
+0x29	Cut_chg	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x29 */
+	unsigned char id;	/* Set active camera */
+} script_cam_set_t;
+
+0x2a	Cut_old	1
+0x2b	Message_on	6	
+
+typedef struct {
+	unsigned char opcode; /* 0x2b */
+	unsigned char unknown0;
+	unsigned char id; /* Text number to display (from offset 13 or 14 of RDT file) */
+	unsigned char unknown1[3];
+} script_print_t;
+
+0x2c	Aot_set	20	Non pickable object (Obstacle, message when examining something, dead corpse, fire)
+
+typedef struct {
+	unsigned char opcode;	/* 0x2c */
+	unsigned char id;	/* Index of item in array of room objects list */
+	unsigned char type;
+	unsigned char unknown0[3];
+	short x,y,w,h;
+	unsigned short unknown1[3];
+} script_npitem_set_t;
+
+The non-pickable object is added to the room objects list.
+0x2d	Obj_model_set	38	Special item? Typewriter? Event trigger
+
+typedef struct {
+	unsigned char opcode;	/* 0x2d */
+	unsigned char id;	/* Index of item in array of room objects list */
+	unsigned short unknown[18];
+} script_inst2d_set_t;
+
+This object is added to the room objects list.
+0x2e	Work_set	3	
+
+typedef struct {
+	unsigned char opcode; /* 0x2e */
+	unsigned char component;	/* component index  */
+	unsigned char index;	/* optional index  */
+
+				/* component:index */
+				/* 0x01:0x00: player entity */
+				/* 0x03:NN: entity NN (enemy, etc) */
+				/* 0x04:NN: room entity NN (ladder, door, etc) */
+} script_setactiveobject_t;
+
+This instruction select current object (player, entity, room object) on which further instructions will apply.
+0x2f	Speed_set	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x2f */
+	unsigned char component;	/* 0,1,2 number of word  */
+	short value;	/* Value to set for n-th component */
+} script_setregimm_t;
+
+This instruction sets one of the words of an internal register (composed of 3 words).
+[edit]
+0x30-0x3f
+Byte	Instruction	Length	Description
+0x30	Add_speed	1	Sets internal register from an internal memory location.
+0x31	Add_aspeed	1	Add 6 words together
+0x32	Pos_set	8	Set 3 words
+0x33	Dir_set	8	Set 3 words
+0x34	Member_set	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x34 */
+	unsigned char operation;	/* Operation  */
+					/* 0x00-0x01: set unknown0[0-1] value */
+					/* 0x02-0x06: set unknown1[0-4] value */
+					/* 0x07: set word at offset 0x10e in variable */
+					/* 0x08-0x09: set unknown2[0-1] value */
+					/* 0x0a: set unknown3 value */
+					/* 0x0b-0x0d: set unknown4[0-2] value */
+					/* 0x0e-0x10: set unknown5[0-2] value */
+					/* 0x11: set unknown6 value */
+					/* 0x12: set unknown7 value */
+					/* 0x13-0x15: set unknown8[0-2] value */
+					/* 0x16: set unknown9 value */
+					/* 0x17-0x1a: set unknown10[0-3] value */
+	short value;	/* Value to set */
+} script_em_set_var_t;
+
+typedef struct {
+	short unknown0[2];	/* 0x00 */
+	char unknown1[5];
+	char dummy0;
+	char unknown2[2];
+	long dummy1;
+
+	long unknown3;		/* 0x10 */
+	long dummy2[3+4+2];
+
+	long unknown4[3];	/* 0x38 */
+	long dummy3[3+4+4+1];
+
+	short unknown5[3];	/* 0x74 */
+	long dummy4[23];
+
+	char unknown6;		/* 0x106 */
+	char dummy5[77];
+
+	short unknown7;		/* 0x154 */
+	char dummy6[108];
+
+	short unknown8[3];	/* 0x1c2 */
+	long dummy7;
+
+	short unknown9;		/* 0x1cc */
+	long dummy8;
+
+	short unknown10[4];	/* 0x1d4 */
+} script_inst34_var_t;
+
+Set value in the structure of an entity (EM_SET).
+0x35	Member_set2	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x35 */
+	unsigned char id;	/* Value to change for current entity */
+				/* 0x0b: X pos */
+				/* 0x0c: Y pos */
+				/* 0x0d: Z pos */
+				/* 0x0e: X angle */
+				/* 0x0f: Y angle */
+				/* 0x10: Z angle */
+	unsigned char varw;	/* Variable to use */
+} script_em_set_var_varw_t;
+
+Copy content varw variable value to a given value for current entity.
+0x36	Se_on	12	
+
+typedef struct {
+	unsigned char opcode;	/* 0x36 */
+	unsigned char unknown0;
+	short unknown1[2];
+	short unknown2[3];
+} script_inst36_t;
+
+0x37	Sca_id_set	4	Change camera
+0x38	Flr_set	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x38 */
+	unsigned char id;	/* Index in array of object at offset 11 of file */
+	unsigned char flag;	/* Flag to clear or set bit 15 of last word of object at offset 11 */
+} script_floor_set_t;
+
+0x39	Dir_ck	8
+0x3a	Sce_espr_on	16	2D animation above background (fire)
+0x3b	Door_aot_set	32	
+
+typedef struct {
+	unsigned char opcode;	/* 0x3b */
+	unsigned char id;	/* Index of item in array of room objects list */
+	unsigned short unknown0[2];
+	short x,y;	/* Location of door */
+	short w,h;	/* Size of door */
+	short next_x,next_y,next_z,next_dir;	/* Position and direction of player after door entered */
+	unsigned char stage;	/* Stage,room,camera after door entered */
+	unsigned char room;
+	unsigned char camera;
+	unsigned char unknown1;
+	unsigned char door_type;
+	unsigned char door_lock;
+	unsigned char unknown2;
+	unsigned char door_locked;
+	unsigned char door_key;
+	unsigned char unknown3;
+} script_door_t;
+
+The door is added to the room objects list.
+0x3c	Cut_auto	2	
+
+typedef struct {
+	unsigned char opcode; /* 0x3c */
+	unsigned char screen; /* 0: item screen, 1: map screen */
+} script_status_set_t;
+
+Select which screen (inventory or map) to show when switching to status screen with instruction 0x42.
+0x3d	Member_copy	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x3d */
+	unsigned char varw;	/* Variable to use */
+	unsigned char id;	/* Value to read for current entity */
+} script_em_get_var_varw_t;
+
+Copy a given value for current entity to varw variable.
+0x3e	Member_cmp	6	
+
+typedef struct {
+	unsigned char opcode; /* 0x3e */
+	unsigned char unknown0;
+	unsigned char unknown1;
+	unsigned char compare;	/* Compare function */
+				/* 0: EQ */
+				/* 1: GT */
+				/* 2: GE */
+				/* 3: LT */
+				/* 4: LE */
+				/* 5: NE */
+				/* 6: ? */
+	short value;	/* Value to compare against */
+} script_cmpimm_t;
+
+Compare immediate value against a memory location
+0x3f	Plc_motion	4	
+
+typedef struct {
+	unsigned char opcode; /* 0x3f */
+	unsigned char unknown[3];
+} script_inst3f_t;
+
+[edit]
+0x40-0x4f
+Byte	Instruction	Length	Description
+0x40	Plc_dest	8	
+
+typedef struct {
+	unsigned char opcode; /* 0x40 */
+	unsigned char dummy;
+	unsigned char unknown0[2];
+	short unknown0[2];
+} script_inst40_t;
+
+Select animation pose and direction of current active entity.
+0x41	Plc_neck	10	
+
+typedef struct {
+	unsigned char opcode; /* 0x41 */
+	unsigned char unknown0;
+	unsigned short unknown1[4];
+} script_inst41_t;
+
+0x42	Plc_ret	1	Switch to status screen (after having picked up an item, or used an item).
+0x43	Plc_flg	4
+0x44	Sce_em_set	22	
+
+typedef struct {
+	unsigned char opcode;	/* 0x44 */
+	unsigned char dummy;
+	unsigned char id;	/* entity index in internal array */
+	unsigned char model;	/* 0x1f = peek a random zombi model */
+				/* else use this value for em0XX.emd filename */
+
+	unsigned char state;
+	unsigned char unknown0;
+	unsigned char unknown1;
+	unsigned char sound_bank;
+
+	unsigned char texture;
+	unsigned char killed_id;/* entity index in internal bit array */
+				/* seems to be unique for all entities of the game */
+				/* to know which ones have been killed, and must */
+				/* not be re-added to room when player come back */
+	short x,y,z,dir;	/* position and direction of entity */
+
+	unsigned short unknown2[2];
+} script_em_set_t;
+
+Entity (enemy, other character)
+0x45	Col_chg_set	5
+0x46	Aot_reset	10	
+
+typedef struct {
+	unsigned char opcode;	/* 0x46 */
+	unsigned char id;	/* Index in list of room objects (doors, items, etc) */
+	unsigned char unknown0[2];
+	unsigned short unknown1[3];
+} script_inst46_t;
+
+Seems to define the action to do when the player triggers an event.
+0x47	Aot_on	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x47 */
+	unsigned char id;	/* Index in list of room objects (doors, items, etc) */
+} script_inst47_t;
+
+Activate object, present in the room objects list. For example, use a computer or open a desk.
+0x48	Super_set	16
+0x49	Super_reset	8
+0x4a	Plc_gun	2
+0x4b	Cut_replace	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x4b */
+	unsigned char cam[2];
+} script_camswitch_swap_t;
+
+Browse the list of camera switches (offset 8 of file), swapping all values of camera 'from' and 'to' that matches cam[0] and cam[1].
+0x4c	Sce_espr_kill	5
+0x4d	?	22
+0x4e	Item_aot_set	22	Pickable object? Typewriter?
+
+typedef struct {
+	unsigned char opcode;	/* 0x4e */
+	unsigned char id;	/* Index of item in array of room objects list */
+	unsigned long unknown0;
+	short x,y,w,h;
+	unsigned short type;	/* 0x07: flower? typewrite ribbon? 0x14: ammo for gun */
+	unsigned short amount;	/* For ammo: number of bullets/shells/etc */
+				/* For a key: number of times it can be used before the 'Discard key?' message */		
+	unsigned short array08_idx;	/* Bit number in array 0x08 (see end of section) */
+	unsigned short unknown1;
+} script_item_set_t;
+
+The item is added to the room object list.
+0x4f	Sce_key_ck	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x4f */
+	char unknown1;
+	short unknown2;
+} script_inst4f_t;
+
+[edit]
+0x50-0x5f
+Byte	Instruction	Length	Description
+0x50	Sce_trg_ck	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x50 */
+	char unknown1;
+	short unknown2;
+} script_inst50_t;
+
+0x51	Sce_bgm_control	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x51 */
+	unsigned char unknown[5];
+} script_inst51_t;
+
+Seems related to music initialization
+0x52	Sce_espr_control	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x52 */
+	unsigned char unknown[5];
+} script_inst52_t;
+
+0x53	Sce_fade_set	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x53 */
+	unsigned char unknown[5];
+} script_inst53_t;
+
+Seems related to fade in/out settings.
+0x54	Sce_espr3d_on	22	
+
+typedef struct {
+	unsigned char opcode;	/* 0x54 */
+	unsigned char dummy;
+	short unknown[10];
+} script_inst54_t;
+
+0x55	Member_calc	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x55 */
+	unsigned char dummy;
+	short unknown[2];
+} script_inst55_t;
+
+0x56	Member_calc2	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x56 */
+	unsigned char unknown[3];
+} script_inst56_t;
+
+0x57	Sce_bgmtbl_set	8	
+
+typedef struct {
+	unsigned char opcode;	/* 0x57 */
+	unsigned char dummy;
+	short unknown[3];
+} script_inst57_t;
+
+0x58	Plc_rot	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x58 */
+	unsigned char unknown0;
+	short unknown1;
+} script_inst58_t;
+
+0x59	Xa_on	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x59 */
+	unsigned char channel;	/* channel on which to play sound ? */
+	short id;	/* ID of sound to play, i.e. file PLn/VOICE/STAGEn/Vxxx.SAP, with id=xxx */
+} script_sndplay_t;
+
+Play sound (character voice for example).
+0x5a	Weapon_chg	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x5a */
+	unsigned char item;	/* Item ID to check */
+} script_inst5a_t;
+
+Checks player inventory.
+0x5b	Plc_cnt	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x5b */
+	unsigned char unknown;
+} script_inst5b_t;
+
+0x5c	Sce_shake_on	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x5c */
+	char unknown[2];	/* Values are sign-extended to LONG before being processed */
+} script_inst5c_t;
+
+0x5d	Mizu_div_set	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x5d */
+	unsigned char unknown;
+} script_inst5d_t;
+
+Seems related to 3D model creation
+0x5e	Keep_Item_ck	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x5e */
+	unsigned char item;	/* Item ID to check */
+} script_item_have_t;
+
+Check whether player has item in its inventory or not.
+0x5f	Xa_vol	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x5f */
+	unsigned char unknown;
+} script_inst5f_t;
+
+Seems related to volume or balance, for music or sound fx
+[edit]
+0x60-0x6f
+Byte	Instruction	Length	Description
+0x60	Kage_set	14	
+
+typedef struct {
+	unsigned char opcode;	/* 0x60 */
+	unsigned char unknown0[5];
+	short unknown1[4];
+} script_inst60_t;
+
+0x61	Cut_be_set	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x61 */
+	unsigned char unknown[3];
+} script_inst61_t;
+
+Related to camera switches
+0x62	Sce_Item_lost	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x62 */
+	unsigned char item;	/* Item ID to remove */
+} script_item_remove_t;
+
+Remove item from player inventory, after usage.
+0x63	Plc_gun_eff	1
+0x64	Sce_espr_on2	16
+0x65	Sce_espr_kill2	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x65 */
+	unsigned char unknown;
+} script_inst65_t;
+
+0x66	Plc_stop	1
+0x67	Aot_set_4p	28	Walls
+
+typedef struct {
+	unsigned char opcode;	/* 0x67 */
+	unsigned char id;	/* Index of item in array of room objects list */
+	unsigned short unknown0[2];
+	short xycoords[4*2];	/* X,Y coordinates of 4 points defining a zone the player can not exit */
+	unsigned short unknown1[3];
+} script_wall_set_t;
+
+The wall is added to the room objects list.
+0x68	Door_aot_set_4p	40	
+
+typedef struct {
+	unsigned char opcode;	/* 0x68 */
+	unsigned char id;	/* Index of item in array of room objects list */
+	unsigned short unknown[19];
+} script_inst68_t;
+
+This object is added to the room objects list.
+0x69	Item_aot_set_4p	30	
+
+typedef struct {
+	unsigned char opcode;	/* 0x69 */
+	unsigned char id;	/* Index of item in array of room objects list */
+	unsigned short unknown[14];
+} script_inst69_t;
+
+This object is added to the room objects list.
+0x6a	Light_pos_set	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x6a */
+	unsigned char dummy;
+	unsigned char light;	/* Number of light to change */
+	unsigned char param;	/* 11,12,13 for x,y,z */
+	short value;	/* New value for parameter */
+} script_light_set_pos_t;
+
+Change one of the light position components, for current camera.
+0x6b	Light_kido_set	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x6b */
+	unsigned char light;	/* Number of light */
+	short brightness;	/* New value for brightness */
+} script_light_set_bright_t;
+
+Change brightness of one light, for current camera.
+0x6c	Rbj_reset	1	Related to offset 22 of RDT file
+0x6d	Sce_scr_move	4	
+
+typedef struct {
+	unsigned char opcode;	/* 0x6d */
+	unsigned char dummy;
+	short y;	/* New value for starting row */
+} script_bg_set_pos_y_t;
+
+Set first row of screen to draw background images (Used for scrolling in room2000).
+0x6e	Parts_set	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x6e */
+	unsigned char dummy;
+	unsigned char unknown[2];
+	unsigned short value;
+} script_inst6e_t;
+
+Set value in some memory location.
+0x6f	Movie_on	2	
+
+typedef struct {
+	unsigned char opcode;	/* 0x6f */
+	unsigned char id;	/* Movie to play */
+} script_movie_play_t;
+
+Play movie.
+[edit]
+0x70-0x7f
+Byte	Instruction	Length	Description
+0x70	Splc_ret	1
+0x71	Splc_sce	1
+0x72	Super_on	16
+0x73	Mirror_set	8
+0x74	Sce_fade_adjust	4
+0x75	Sce_espr3d_on2	22
+0x76	Sce_Item_get	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x76 */
+	unsigned char id;	/* Number of gitemXX.adt file to load */
+	unsigned char amount;	/* Amount */
+} script_inst76_t;
+
+Add item to inventory (like the guy giving the blue keycard at the start of RE2).
+0x77	Sce_line_start	4
+0x78	Sce_line_main	6
+0x79	Sce_line_end	1
+0x7a	Sce_parts_bomb	16
+0x7b	Sce_parts_down	16
+0x7c	Light_color_set	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x7c */
+	unsigned char light;	/* Number of color to set for current camera */
+	unsigned char r,g,b;	/* R,G,B component of color */
+	unsigned char dummy;
+} script_light_set_color_t;
+
+Set color of one light, for current camera
+0x7d	Light_pos_set2	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x7d */
+	unsigned char camera;	/* Camera */
+	unsigned char light;	/* Light */
+	unsigned char param;	/* 11,12,13 for x,y,z */
+	short value;	/* New value for parameter */
+} script_light_cam_set_pos_t;
+
+Change one of the light position components, for a given camera.
+0x7e	Light_kido_set2	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x7e */
+	unsigned char dummy;
+	unsigned char camera;	/* Camera */
+	unsigned char light;	/* Light */
+	short brightness;	/* New brightness */
+} script_light_cam_set_bright_t;
+
+Change light brightness, for a given camera.
+0x7f	Light_color_set2	6	
+
+typedef struct {
+	unsigned char opcode;	/* 0x7f */
+	unsigned char camera;	/* Camera */
+	unsigned char light;	/* Light */
+	unsigned char r,g,b;	/* R,G,B component of color */
+} script_light_cam_set_color_t;
+
+Set light color, a given camera.
+[edit]
+0x80-0x8e
+Byte	Instruction	Length	Description
+0x80	Se_vol	2	Multiply some values
+0x81	?	3+?	Perform a comparison
+0x82	?	3
+0x83	?	1
+0x84	?	2
+0x85	?	6	Related to offset 6 of RDT file
+0x86	Poison_ck	1	Check player poisoned status.
+0x87	Poison_clr	1	Clear player poisoned status (when using blue herb).
+0x88	Sce_Item_ck_Lost	3	
+
+typedef struct {
+	unsigned char opcode;	/* 0x88 */
+	unsigned char item;	/* Item ID to check */
+	unsigned char unknown;
+} script_item_have_and_remove_t;
+
+Check if player has a given item, and remove it from inventory if this is the case (likely used for single usage items).
+0x89	?	1
+0x8a	Nop	6
+0x8b	Nop	6
+0x8c	Nop	8
+0x8d	?	24	Related to room object list
+0x8e	?	24	Related to enemies
+[edit]
+Variables
 
 Instructions 0x23 to 0x27 use 16 bits variables.
 Number	Description
