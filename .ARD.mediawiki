@@ -28,11 +28,13 @@ typedef struct {
 This file is organized in 0x800 (2048) byte chunks. The first object start at offset 0x800 in the file. From there, to get to next object, you need to add its length. Then you must round this value to next multiple of 0x800 to get to it.
 
 Example, to get to proper offset of object 1, that follows object 0:
+<pre><nowiki>
 object0 offset = 0x800 (always)
 object0 length = 0x12345
 ending offset of object0 = 0x800 + 0x12345 = 0x12b45
 next multiple of 0x800, from 0x12b45 = 0x13000 (0x12b45 or 0x7ff)+1
 object1 offset = 0x13000.
+</nowiki></pre>
 
 Most files seem to have 10 objects stored.
 
