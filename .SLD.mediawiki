@@ -54,4 +54,4 @@ void depackSld(unsigned char *src, int numBlocks, unsigned char *dst, int *dstLe
 
 	*dstLength = dstIndex;
 }
-</pre></nowiki>
+</nowiki></pre>
