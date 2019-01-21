@@ -1296,15 +1296,18 @@ It starts with a 8-byte header. If the value is not 0xff, it means there is an a
 
 You should also have same number of TIM images at offset 20 in the file. It means up to 8 animations can be stored in a RDT file, and you'll find up to 8 TIM images respectively.
 
+<pre><nowiki>
 typedef struct {
   /* A non 0xff value means there is an animation */
   char anim_id[8]; 
 } rdt_anim_list_t;
+</nowiki></pre>
 
 ==== Offset18, animations ====
 
 Each animation starts with this header:
 
+<pre><nowiki>
 typedef struct {
   unsigned short num_frames; /* Number of animation frames */
   unsigned short num_sprites; /* Number of sprites for animation */
@@ -1312,24 +1315,29 @@ typedef struct {
   unsigned char width;  /* Width of animation */
   unsigned short unknown;
 } rdt_anim_header_t;
+</nowiki></pre>
 
 ==== Offset18, animation steps ====
 
 Following this header there is an array of 'num_frames' objects.
 
+<pre><nowiki>
 typedef struct {
   char num_sprite; /* Number of sprite to use for this animation frame */
   char unknown0[7];
 } rdt_anim_steps_t;
+</nowiki></pre>
 
 ==== Offset18, animation sprites ====
 
 And following this one is an array of 'num_sprites' sprites.
 
+<pre><nowiki>
 typedef struct {
   unsigned char x,y;
   char offset_x,offset_y;
 } rdt_anim_sprites_t;
+</nowiki></pre>
 
 x and y are top-left position of sprite in TIM image. Offset x,y are signed values to the center of the sprite, to offset the part of image correctly in the animation buffer.
 
@@ -1337,20 +1345,26 @@ x and y are top-left position of sprite in TIM image. Offset x,y are signed valu
 
 Now we have a header for the following data, which seems to hold some relative offsets:
 
+<pre><nowiki>
 typedef struct {
   unsigned short offsets[8];
 } rdt_anim_unknown_t;
+</nowiki></pre>
 
 For each non zero offset, there is a data block of 0x38 bytes following. The offset to data block 'x' is given as '8+((offsets[x]-4)*4)'.
 
+<pre><nowiki>
 unsigned char unknown[0x38];
+</nowiki></pre>
 
 Finally, there is the byte-length of the total block.
 
+<pre><nowiki>
 unsigned long block_length;
+</nowiki></pre>
 
 Now you are ready to process next block;
 
 === Offset 20 ===
 
-Here lies a list of TIM image files that contains images to be used for animations. Each TIM image holds all image steps of a given animation. 
+Here lies a list of TIM image files that contains images to be used for animations. Each TIM image holds all image steps of a given animation.
