@@ -1,24 +1,29 @@
- Games
+= Games =
 
 The .ARD file format is used by Resident Evil 3 on Playstation. It contains the room description.
 Structure
 
 The values are stored in Little-Endian order. The files are named rSXX.ard. 'S' is the game status/stage. 'XX' is the location number.
-Header
+
+= Header =
 
 An ARD file starts with this structure:
 
+<pre><nowiki>
 typedef struct {
   unsigned long length; /* Total file length */
   unsigned long count; /* Number of objects in file */
 } ard_header_t;
+</nowiki></pre>
 
 The follows an array of 'count' items:
 
+<pre><nowiki>
 typedef struct {
   unsigned long length; /* Object length */
   unsigned long unknown;
 } ard_object_t;
+</nowiki></pre>
 
 This file is organized in 0x800 (2048) byte chunks. The first object start at offset 0x800 in the file. From there, to get to next object, you need to add its length. Then you must round this value to next multiple of 0x800 to get to it.
 
@@ -30,8 +35,10 @@ next multiple of 0x800, from 0x12b45 = 0x13000 (0x12b45 or 0x7ff)+1
 object1 offset = 0x13000.
 
 Most files seem to have 10 objects stored.
-Object list
 
+== Object list ==
+
+<pre><nowiki>
 object 0: ?
 object 1: ?
 object 2: ?
@@ -42,7 +49,8 @@ object 6: ?
 object 7: ?
 object 8: Embedded RDT file
 object 9: ?
+</nowiki></pre>
 
-Object8
+=== Object8 ===
 
-See .RDT (Resident Evil 3) for description of this file. 
+See [[.RDT-(Resident-Evil-3)|.RDT]] for description of this file. 
