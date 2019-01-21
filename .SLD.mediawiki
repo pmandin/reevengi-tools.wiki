@@ -1,27 +1,32 @@
- Games
+== Games ==
 
 The .SLD file format is used by Resident Evil 3. It contains several TIM files, most likely the background image masks.
-Structure
+
+== Structure ==
 
 The values are stored in Little-Endian order.
-Header
+
+== Header ==
 
 Each embedded file has this header:
 
+<pre><nowiki>
 typedef struct {
 	unsigned long unknown0;  /* 1=Mask for this camera, 0=No mask for this camera */
 	unsigned long length;	/* File length or 0 if no mask */
 } sld_header_t;
+</nowiki></pre>
 
 To reach next file:
 
 If unknown0=0, add 8 bytes to go to next file header.
 If unknown0=1, just add current offset and current file length.
 
-Compressed file
+== Compressed file ==
 
 Following the header of each file in SLD archive, you will find the compressed file. It starts with a LONG being the number of blocks to depack, and then the blocks to depack with the following routine:
 
+<pre><nowiki>
 void depackSld(unsigned char *src, int numBlocks, unsigned char *dst, int *dstLength)
 {
 	int i, j, srcIndex=0, dstIndex=0, count, offset, start;
@@ -49,3 +54,4 @@ void depackSld(unsigned char *src, int numBlocks, unsigned char *dst, int *dstLe
 
 	*dstLength = dstIndex;
 }
+</pre></nowiki>
