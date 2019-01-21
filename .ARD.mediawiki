@@ -1,12 +1,12 @@
-= Games =
+== Games ==
 
 The .ARD file format is used by Resident Evil 3 on Playstation. It contains the room description.
 
-= Structure =
+== Structure ==
 
 The values are stored in Little-Endian order. The files are named rSXX.ard. 'S' is the game status/stage. 'XX' is the location number.
 
-= Header =
+== Header ==
 
 An ARD file starts with this structure:
 
