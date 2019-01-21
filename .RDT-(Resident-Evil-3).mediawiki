@@ -1,20 +1,24 @@
- Games
+== Games ==
 
 The .RDT file format is used to stored the description of a room in Resident Evil 3. It should contain the camera position (to correctly display 3D objects), the background images and sprites used to draw the scene, description of when to change camera, position of enemies when entering room, and so on...
-Structure
+
+== Structure ==
 
 The structure is the same as the one for Resident Evil 2 .RDT. However there are some differences, listed below.
 Offset 6 (*.SCA)
 
 The header is 16 bytes.
 
+<pre><nowiki>
 typedef struct {
 	unsigned long Amount;
 	unsigned long unknown0[3];
 } rdt_offset6_t;
+</nowiki></pre>
 
 Immediately following is an array of elements which contain attributes for each collision. Subtract 1 from Amount for the real total.
 
+<pre><nowiki>
 typedef struct {
 	signed short int X1;
 	signed short int Z1;
@@ -24,8 +28,9 @@ typedef struct {
 } rdt_offset6elt_t;
 
 rdt_offset6elt_t Collision[Amount-1];
+</nowiki></pre>
 
-Offset 16, initialization script
+== Offset 16, initialization script ==
 
 This is the initialization script for the room. It starts with an array of unsigned short, giving offset to each function of the script. Thus, the first offset listed / 2 gives you the number of functions in the script. Then follows the script, in bytecode-style.
 0x00-0x0f
@@ -474,6 +479,7 @@ typedef struct {
 0x8d 	SPL_WEAPON_CHG 	1
 0x8e 	PLC_MOT_NUM 	4
 0x8f 	EM_RESET 	2
-Offset 17, execution script
+
+== Offset 17, execution script ==
 
 This script is run regularly to update stuff in current room. It follows same structure as the one at offset 16. 
