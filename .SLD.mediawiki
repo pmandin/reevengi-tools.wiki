@@ -25,3 +25,33 @@ If unknown0=1, just add current offset and current file length.
 == Compressed file ==
 
 Following the header of each file in SLD archive, you will find the compressed file. It starts with a LONG being the number of blocks to depack, and then the blocks to depack with the following routine:
+
+<pre><nowiki>
+void depackSld(unsigned char *src, int numBlocks, unsigned char *dst, int *dstLength)
+{
+	int i, j, srcIndex=0, dstIndex=0, count, offset, start;
+
+	for (i=0; i<numBlocks; i++) {
+		start = src[srcIndex++];
+
+		if (start & 0x80) {
+			count = start & 0x7f;
+
+			memcpy(&dst[dstIndex], &src[srcIndex], count);
+			srcIndex += count;
+			dstIndex += count;
+		} else {
+			int tmp = (start<<8) | src[srcIndex++];
+			offset = (tmp & 0x07ff)+4;
+			count = (tmp>>11)+2;
+
+			for (j=0; j<count; j++) {
+				dst[dstIndex+j] = dst[dstIndex+j-offset];
+			}
+			dstIndex += count;
+		}
+	}
+
+	*dstLength = dstIndex;
+}
+</nowiki></pre>
