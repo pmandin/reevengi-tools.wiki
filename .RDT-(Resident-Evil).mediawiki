@@ -154,6 +154,8 @@ typedef struct {
 
 This is the initialization script for the room. It starts with an unsigned short giving the length of the script in bytes. Then follows the script, in bytecode-style.
 
+=== Bytes 0x00 - 0x0f ===
+
 {| border="1"
 !Byte!!Instruction!!Length!!Description
 |-
@@ -300,6 +302,8 @@ typedef struct {
 </nowiki></pre>
 |}
 
+=== Bytes 0x10 - 0x1f ===
+
 {| border="1"
 !Byte!!Instruction!!Length!!Description
 |-
@@ -418,6 +422,8 @@ typedef struct {
 </nowiki></pre>
 |}
 
+=== Bytes 0x20 - 0x2f ===
+
 {| border="1"
 !Byte!!Instruction!!Length!!Description
 |-
@@ -464,6 +470,8 @@ typedef struct {
 |0x2f||?||4
 |}
 
+=== Bytes 0x30 - 0x3f ===
+
 {| border="1"
 !Byte!!Instruction!!Length!!Description
 |-
@@ -499,6 +507,8 @@ typedef struct {
 |-
 |0x3f||?||6
 |}
+
+=== Bytes 0x40 - 0x50 ===
 
 {| border="1"
 !Byte!!Instruction!!Length!!Description
