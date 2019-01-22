@@ -298,6 +298,10 @@ typedef struct {
 	unsigned short unknown[3];
 } script_inst0f_t;
 </nowiki></pre>
+|}
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
 |-
 |0x10||OBJ10_TEST||2||Check if obj10 has value given as parameter
 <pre><nowiki>
@@ -412,6 +416,10 @@ typedef struct {
 	unsigned char unknown[25];
 } script_om_set_t;
 </nowiki></pre>
+|}
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
 |-
 |0x20||?||14||Change player position and direction?
 <pre><nowiki>
@@ -454,6 +462,10 @@ typedef struct {
 |0x2d||?||4
 |-
 |0x2f||?||4
+|}
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
 |-
 |0x30||?||12
 |-
@@ -486,6 +498,10 @@ typedef struct {
 |0x3e||?||2
 |-
 |0x3f||?||6
+|}
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
 |-
 |0x40||?||16
 |-
