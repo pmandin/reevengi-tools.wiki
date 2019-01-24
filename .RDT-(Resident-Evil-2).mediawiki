@@ -276,208 +276,329 @@ You can see the extra special characters in the file common/datu/font0.adt or co
 === Offset 16, initialization script for room ===
 
 This is the initialization script for the room. It starts with an array of unsigned short, giving offset to each function of the script. Thus, the first offset listed / 2 gives you the number of functions in the script. Then follows the script, in bytecode-style.
-[edit]
-0x00-0x0f
-Byte	Instruction	Length	Description
-0x00	Nop	1
-0x01	Evt_end	2	
 
+==== 0x00-0x0f ====
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x00||Nop||_||NO Operation.
+      Mostly used to align next instruction on even offset.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode;	/* 0x01 */
-	unsigned char ret_value;
-} script_return_t;
-
-Exit current function and return a value.
-0x02	Evt_next	1	Wait for any player input (for example to answer a Yes/No question), before executing further script instructions.
-0x03	Evt_chain	4	
-
+	Uint8	opcode;
+} script_inst_nop_t;
+</nowiki></pre>
+|-
+|0x01||Evt_end||_||Exit current function and return a value.
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode;	/* 0x03 */
-	unsigned char unknown[2];
-	unsigned char num_func;	/* Function number */
-} script_inst03_t;
-
-Reinitialize script execution data before executing new function ?
-0x04	Evt_exec	4	
-
+	Uint8	opcode;
+	Uint8	ret_value;
+} script_inst_evt_end_t;
+</nowiki></pre>
+|-
+|0x02||Evt_next||_||Wait for any player input (for example to answer a Yes/No question), before executing further script instructions.
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode;	/* 0x04 */
-	unsigned char condition;	/* Bitmask of conditions to execute instruction */
-	unsigned char inst_byte0;	/* Two-byte script instruction */
-	unsigned char inst_byte1;
-} script_evtexec_t;
-
-This instruction will execute the embedded two-byte instruction if the condition is true. When condition is 0xff, instruction is executed whenever there is a camera switch. Several instructions can be defined to be called when condition is true.
-0x05	Evt_kill	2	
-
+	Uint8	opcode;
+} script_inst_evt_next_t;
+</nowiki></pre>
+|-
+|0x03||Evt_chain||_||Reinitialize script execution data before executing new function ?
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode;	/* 0x05 */
-	unsigned char index;	/* Index in array, of element to clear */
-} script_inst05_t;
-
-Clear element in indexed array.
-0x06	Ifel_ck	4	
-
+	Uint8	opcode;
+	Uint8	unknown0;
+	Uint8	unknown1;
+	Uint8	event;
+} script_inst_evt_chain_t;
+</nowiki></pre>
+|-
+|0x04||Evt_exec||_||
+      This instruction will execute the embedded two-byte instruction if the condition is true.
+      When condition is 0xff, instruction is executed whenever there is a camera switch.
+      Several instructions can be defined to be called when condition is true.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x06 */
-	unsigned char dummy;
-	unsigned short block_length;
-} script_if_t;
-
-This structure is followed by one or several conditions for the if (condition) instruction. Any condition evaluated to false will end the if () block.
-0x07	Else_ck	4	
-
+	Uint8	opcode;
+	Uint8	cond;
+	Uint8	ex_opcode;
+	Uint8	event;
+} script_inst_evt_exec_t;
+</nowiki></pre>
+|-
+|0x05||Evt_kill||_||*MAYBE* Disable an event.
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x07 */
-	unsigned char dummy;
-	unsigned short block_length;
-} script_else_t;
-
-Note: it's either IF/ENDIF, or IF/ELSE; there is no IF/ELSE/ENDIF sequence.
-0x08	Endif	2
-0x09	Sleep	4	
-
+	Uint8	opcode;
+	Uint8	event;
+} script_inst_evt_kill_t;
+</nowiki></pre>
+|-
+|0x06||Ifel_ck||_||IF block instruction start.
+      Any following Ck instruction evaluated to FALSE will end this block.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode;	/* 0x09 */
-	unsigned char dummy;	/* 0x0a */
-	unsigned short count;	/* Cycles to sleep */
-} script_sleep_init_t;
-
-Initialize sleep counter. In the bytecode, you will find bytes 09 0a NN NN, and the script will only add 1 to current bytecode position for instruction 0x09, to get to instruction 0x0a, and process the sleep loop.
-0x0a	Sleeping	3	
-
+	Uint8	opcode;
+	Uint8	dummy;
+	Uint16	block_length;
+} script_inst_ifel_ck_t;
+</nowiki></pre>
+|-
+|0x07||Else_ck||_||ELSE block instruction start.
+      Block to execute if precedent IF block must be stopped if some condition evaluated to FALSE.
+      Note: it's either IF/ENDIF, or IF/ELSE; there is no IF/ELSE/ENDIF sequence.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode;	/* 0x0a */
-	unsigned short count;	/* Cycles to sleep */
-} script_sleep_loop_t;
-
-Process sleep loop.
-0x0b	Wsleep	1
-0x0c	Wsleeping	1
-0x0d	For	6	
-
+	Uint8	opcode;
+	Uint8	dummy;
+	Uint16	block_length;
+} script_inst_else_ck_t;
+</nowiki></pre>
+|-
+|0x08||Endif||_||IF block instruction end.
+      Exit current IF instruction block.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x0d */
-	unsigned char dummy;
-	unsigned short block_length;
-	unsigned short count;
-} script_for_t;
-
-Execute instructions inside the 'block_length' block of instruction, 'count' times.
-0x0e	Next	2
-0x0f	While	4	
-
+	Uint8	opcode;
+} script_inst_endif_t;
+</nowiki></pre>
+|-
+|0x09||Sleep||_||Initialize Sleep.
+      In the bytecode, you will find bytes 09 0a NN NN,
+      and the script will only add 1 to current bytecode position for instruction 0x09,
+      to get to instruction 0x0a, and process the sleep loop.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x0f */
-	unsigned char dummy;
-	unsigned short block_length;
-} script_begin_while_t;
-
-Begin a while/wend loop, followed by condition.
-[edit]
-0x10-0x1f
-Byte	Instruction	Length	Description
-0x10	Ewhile	2	
-
+	Uint8	opcode;
+	Uint8	dummy;
+	Uint16	count;
+} script_inst_sleep_t;
+</nowiki></pre>
+|-
+|0x0a||Sleeping||_||Execute Sleep.
+      Current event instructions will not be executed for the duration of sleep.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x10 */
-	unsigned char dummy;
-} script_end_while_t;
-
-End of while/wend loop.
-0x11	Do	4	
-
+	Uint8	opcode;
+	Uint8	count_lo;
+	Uint8	count_hi;
+} script_inst_sleeping_t;
+</nowiki></pre>
+|-
+|0x0b||Wsleep||_||*MAYBE* Initialize global sleep.
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x11 */
-	unsigned char dummy;
-	unsigned short block_length;
-} script_do_t;
-
-Define a DO/WHILE loop block. block_length also contains the condition of the WHILE.
-0x12	Edwhile	2	
-
+	Uint8	opcode;
+} script_inst_wsleep_t;
+</nowiki></pre>
+|-
+|0x0c||Wsleeping||_||*MAYBE* Execute global sleep.
+      All events instructions will not be executed for the duration of sleep.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode;	/* 0x12 */
-	unsigned char block_len;	/* Either dummy, or length of following condition block */
-} script_while_t;
-
-0x13	Switch	4	
-
+	Uint8	opcode;
+} script_inst_wsleeping_t;
+</nowiki></pre>
+|-
+|0x0d||For||_||Initialize FOR loop.
+      Execute a block of instructions 'count' times.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x13 */
-	unsigned char dummy;
-	unsigned short block_length;
-} script_begin_switch_t;
-
-Start of switch block.
-0x14	Case	6	
-
+	Uint8	opcode;
+	Uint8	dummy;
+	Uint16	block_length;
+	Uint16	count;
+} script_inst_for_t;
+</nowiki></pre>
+|-
+|0x0e||Next||_||End of FOR block.
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x14 */
-	unsigned char dummy;
-	unsigned short block_length;
-	unsigned short count;
-} script_case_t;
-
-Case statement of a switch block
-0x15	Default	2	
-
+	Uint8	opcode;
+	Uint8	dummy;
+} script_inst_next_t;
+</nowiki></pre>
+|-
+|0x0f||While||_||Start of WHILE block.
+Execute a block of instructions unless a following Ck condition is evaluated to FALSE.   
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x15 */
-	unsigned char dummy;
-} script_default_t;
+	Uint8	opcode;
+	Uint8	dummy;
+	Uint16	block_length;
+} script_inst_while_t;
+</nowiki></pre>
+|}
 
-Default case statement of a switch block
-0x16	Eswitch	2	
+==== 0x10-0x1f ====
 
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x10||Ewhile||_||End of WHILE block.
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x16 */
-	unsigned char dummy;
-} script_end_switch_t;
-
-End of switch block.
-0x17	Goto	6	
-
+	Uint8	opcode;
+	Uint8	dummy;
+} script_inst_ewhile_t;
+</nowiki></pre>
+|-
+|0x11||Do||_||Start of DO block.
+      Execute a block of instructions (condition at end of block).
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x17 */
-	unsigned char unknown[2];
-	unsigned char dummy;
-	short rel_jump;
-} script_goto_t;
-
-Relative jump, next instruction is thus current position+rel_jump value.
-0x18	Gosub	2	
-
+	Uint8	opcode;
+	Uint8	dummy;
+	Uint16	block_length;
+} script_inst_do_t;
+</nowiki></pre>
+|-
+|0x12||Edwhile||_||End of DO block.
+      Execute the block of instructions as long as the following Ck condition(s) are evaluated to TRUE.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x18 */
-	unsigned char func_number; /* Function number of the script to call */
-} script_call_t;
-
-0x19	Return	2	Seems like a switch() instruction. It's a jump to another instruction, which target location is read from an internal table. Could also be 'continue' statement.
-0x1a	Break	2	
-
+	Uint8	opcode;
+	Uint8	block_length;
+} script_inst_edwhile_t;
+</nowiki></pre>
+|-
+|0x13||Switch||_||Start of SWITCH block.
+      Execute a block of instructions depending on the value of 'varw' variable.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x1a */
-	unsigned char dummy;
-} script_break_t;
-
-Exit current instruction block.
-0x1b	For2	6
-0x1c	Break_point	1
-0x1d	Work_copy	4	
-
+	Uint8	opcode;
+	Uint8	varw;
+	Uint16	block_length;
+} script_inst_switch_t;
+</nowiki></pre>
+|-
+|0x14||Case||_||Start of CASE block.
+      Execute a block of instructions if 'varw' variable of Switch instruction equals 'value'.
+    
+<pre><nowiki>
 typedef struct {
-	unsigned char opcode; /* 0x1d */
-	unsigned char varw; /* Variable for source value */
-	unsigned char offset; /* Offset in script (relative to start of next instruction) */
-	unsigned char flag; /* 0: byte, 1:word */
-} script_chg_script_t;
+	Uint8	opcode;
+	Uint8	dummy;
+	Uint16	block_length;
+	Uint16	value;
+} script_inst_case_t;
+</nowiki></pre>
+|-
+|0x15||Default||_||Start of DEFAULT block.
+      Execute a block of instructions if none of preceding Case instructions matches.
+    
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	dummy;
+} script_inst_default_t;
+</nowiki></pre>
+|-
+|0x16||Eswitch||_||End of SWITCH block.
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	dummy;
+} script_inst_eswitch_t;
+</nowiki></pre>
+|-
+|0x17||Goto||_||Jump to another instruction in current event.
+      'rel_offset' is relative to start of this instruction.
+    
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	unknown0;
+	Uint8	unknown1;
+	Uint8	unknown2;
+	Sint16	rel_offset;
+} script_inst_goto_t;
+</nowiki></pre>
+|-
+|0x18||Gosub||_||Execute a subroutine for this event.
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	event;
+} script_inst_gosub_t;
+</nowiki></pre>
+|-
+|0x19||Return||_||End a subroutine called with Gosub.
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	dummy;
+} script_inst_return_t;
+</nowiki></pre>
+|-
+|0x1a||Break||_||Exit a currently executing block (For, Case, Do, etc).
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	dummy;
+} script_inst_break_t;
+</nowiki></pre>
+|-
+|0x1b||For2||_||
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	unknown0;
+	Uint16	unknown1;
+	Uint16	unknown2;
+} script_inst_for2_t;
+</nowiki></pre>
+|-
+|0x1c||Break_point||_||
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+} script_inst_break_point_t;
+</nowiki></pre>
+|-
+|0x1d||Work_copy||_||Change instruction by writing value inside script.
+      'varw' is the variable we want to write at offset 'offset' (relative to start of next instruction).
+      'size' tells if we write a byte or a word.
+    
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+	Uint8	varw;
+	Uint8	offset;
+	Uint8	size;
+} script_inst_work_copy_t;
+</nowiki></pre>
+|-
+|0x1e||Nop1E||_||
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+} script_inst_nop1e_t;
+</nowiki></pre>
+|-
+|0x1f||Nop1F||_||
+<pre><nowiki>
+typedef struct {
+	Uint8	opcode;
+} script_inst_nop1f_t;
+</nowiki></pre>
+|}
 
-Change a value (byte or word) in the script, at the relative offset given in the instruction.
-0x1e	Nop	1
-0x1f	Nop	1
-[edit]
-0x20-0x2f
+==== 0x20-0x2f ====
 Byte	Instruction	Length	Description
 0x20	Nop	1
 0x21	Ck	4	
