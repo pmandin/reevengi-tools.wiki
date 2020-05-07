@@ -36,69 +36,91 @@ rdt_offset6elt_t Collision[Amount-1];
 == Offset 16, initialization script ==
 
 This is the initialization script for the room. It starts with an array of unsigned short, giving offset to each function of the script. Thus, the first offset listed / 2 gives you the number of functions in the script. Then follows the script, in bytecode-style.
-0x00-0x0f
-Byte 	Instruction 	Length 	Description
-0x00 	Nop 	1
-0x01 	Return 	2 	Exit current function
-0x02 	Sleep 1 	1 	Sleep for 1 game tick.
-0x03 	EVT_CHAIN 	2
-0x04 	EVT_EXEC 	4 	Execute an instruction when a precise event occurs.
 
+=== 0x00-0x0f ===
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x00||Nop||1||||
+|-
+|0x01||Return||2||Exit current function
+|-
+|0x02||Sleep 1||1||Sleep for 1 game tick.
+|-
+|0x03||EVT_CHAIN||2||
+|-
+|0x04||EVT_EXEC||4||Execute an instruction when a precise event occurs.
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x04 */
 	unsigned char event;
 	unsigned short instruction;	/* Most likely a function call, 0x19xx */
 } script_evt_exec_t;
-
-0x05 	EVT_KILL 	2 	
-
+</nowiki></pre>
+|-
+|0x05||EVT_KILL||2||
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x05 */
 	unsigned char event;
 } script_evt_kill_t;
-
-0x06 	If 	4 	
-
+</nowiki></pre>
+|-
+|0x06||If||4||
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x06 */
 	unsigned char dummy;
 	unsigned short block_length;
 } script_if_t;
-
+</nowiki></pre>
 This structure is followed by one or several conditions for the if (condition) instruction. Any condition evaluated to false will end the if () block.
-0x07 	Else 	4 	
-
+|-
+|0x07||Else||4||
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x07 */
 	unsigned char dummy;
 	unsigned short block_length;
 } script_else_t;
-
+</nowiki></pre>
 Note: it's either If/Endif, or If/Else; there is no If/Else/Endif sequence.
-0x08 	EndIf 	2
-0x09 	Sleep 	1
-0x0a 	Sleeping 	3 	Sleep for N game ticks
-
+|-
+|0x08||EndIf||2||
+|-
+|0x09||Sleep||1||
+|-
+|0x0a||Sleeping||3||Sleep for N game ticks
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x0a */
 	unsigned char ticks; /* Number of game ticks to sleep */
 	unsigned char unknown;
 } script_sleep_t;
-
-0x0b 	SleepW 	1
-0x0c 	SleepingW 	1
-0x0d 	For 	6 	
-
+</nowiki></pre>
+|-
+|0x0b||SleepW||1||
+|-
+|0x0c||SleepingW||1||
+|-
+|0x0d||For||6|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x0d */
 	unsigned char dummy;
 	unsigned short block_length;
 	unsigned short count;	/* Number of times to execute the loop */
 } script_for_t;
+</nowiki></pre>
+|-
+|0x0e||?||5||
+|-
+|0x0f||EndFor||2||
+|}
 
-0x0e 	? 	5
-0x0f 	EndFor 	2
-0x10-0x1f
+=== 0x10-0x1f ===
+
 Byte 	Instruction 	Length 	Description
 0x10 	While 	4 	
 
