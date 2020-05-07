@@ -585,6 +585,50 @@ Bit 23:Player character (0:Chris, 1:Jill, or vice versa).
 
 This script is run regularly to update stuff in current room. It follows same structure as the one at offset 6.
 
+== Offset 8, Script events ? ==
+
+This structure starts with a NULL terminated list of 'unsigned long', which are offsets relative to start of this object. These offsets store also some bytecodes, different than those above.
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0xf6||?||1||Init some stuff related to instruction 0xf7
+|-
+|0xf7||?||1||
+|-
+|0xf8||?||1||Init some stuff related to instruction 0xf8
+|-
+|0xf9||?||1 or 3||
+|-
+|0xfa||For||4|| 	
+<pre><nowiki>
+typedef struct {
+	unsigned char opcode; /* 0xfa */
+	unsigned char dummy;
+	unsigned short count;
+} event_for_t;
+</nowiki></pre>
+Initialize a for loop.
+|-
+|0xfb||Next||1||
+|-
+|0xfc||Set_Inst||variable||
+<pre><nowiki>
+typedef struct {
+	unsigned char opcode; /* 0xfc */
+	unsigned char block_length;
+	unsigned char bytecode_inst[];
+} event_set_inst_t;
+</nowiki></pre>
+Initialize bytecode instruction to execute later.
+|-
+|0xfd||Exec_inst||1||Execute bytecode instruction previously set with 0xfc instruction.
+|-
+|0xfe||Sleep, process next event||1||
+|-
+|0xff||Disable event||1|| 
+|}
+
 == Offset 9, skeleton ==
 
 See File/Section 0 of [[.EMD-(Resident-Evil)|.EMD]]
