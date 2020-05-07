@@ -303,66 +303,82 @@ typedef struct {
 
 === 0x40-0x4f ===
 
-Byte 	Instruction 	Length 	Description
-0x40 	MEMB_SET 	4
-0x41 	MEMB_SET2 	3 	Save accumulator in variable
-
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x40||MEMB_SET||4||
+|-
+|0x41||MEMB_SET2||3||Save accumulator in variable
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x41 */
 	unsigned char num_variable;
 	unsigned char accum_id;
 } script_calc_save_t;
-
-0x42 	MEMB_CPY 	3 	Load variable value into an accumulator
-
+</nowiki></pre>
+|-
+|0x42||MEMB_CPY||3||Load variable value into an accumulator
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x42 */
 	unsigned char accum_id;
 	unsigned char num_variable;
 } script_calc_load_t;
-
-0x43 	MEMB_CMP 	6
-0x44 	MEMB_CALC 	6
-0x45 	MEMB_CALC2 	4
-0x46 	FADE_SET 	11 	
-
+</nowiki></pre>
+|-
+|0x43||MEMB_CMP||6||
+|-
+|0x44||MEMB_CALC||6||
+|-
+|0x45||MEMB_CALC2||4||
+|-
+|0x46||FADE_SET||11|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x46 */
 	unsigned char unknown[10];
 } script_fade_set_t;
-
-0x47 	WORK_SET 	3 	
-
+</nowiki></pre>
+|-
+|0x47||WORK_SET||3|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x47 */
 	unsigned char unknown;
 	unsigned char object;
 } script_work_set_t;
-
-0x48 	SPD_SET 	4
-0x49 	ADD_SPD 	1
-0x4a 	ADD_ASPD 	1
-0x4b 	ADD_VSPD 	1
-0x4c 	EVAL_CK 	4 	Check flag
-
+</nowiki></pre>
+|-
+|0x48||SPD_SET||4||
+|-
+|0x49||ADD_SPD||1||
+|-
+|0x4a||ADD_ASPD||1||
+|-
+|0x4b||ADD_VSPD||1||
+|-
+|0x4c||EVAL_CK||4||Check flag
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x4c */
 	unsigned char flag;	/* Flag to check */
 	unsigned char object;	/* Object in which to check flag */
 	unsigned char value;	/* 0x00: off, 0x01: on */
 } script_condition_ck_t;
-
-0x4d 	SET 	4 	
-
+</nowiki></pre>
+|-
+|0x4d||SET||4|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x4d */
 	unsigned char flag;	/* Flag */
 	unsigned char object;	/* Object */
 	unsigned char value;	/* 0x00: off, 0x01: on */
 } script_set_t;
-
-0x4e 	EVAL_CMP 	6 	Evaluate a comparison.
-
+</nowiki></pre>
+|-
+|0x4e||EVAL_CMP||6||Evaluate a comparison.
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x4e */
 	unsigned char dummy;
@@ -371,8 +387,10 @@ typedef struct {
 		/* 0x00: EQ, 0x02: GE, 0x05: NE */
 	unsigned short value;	/* Value to compare */
 } script_condition_cmp_t;
-
-0x4f 	RND 	1
+</nowiki></pre>
+|-
+|0x4f||RND||1||
+|}
 
 === 0x50-0x5f ===
 
