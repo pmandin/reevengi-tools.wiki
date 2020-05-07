@@ -459,12 +459,17 @@ typedef struct {
 
 === 0x60-0x6f ===
 
-Byte 	Instruction 	Length 	Description
-0x60 	? 	22
-0x61 	DOOR_SET 	32
-0x62 	DOOR_AOT_SET_4P 	40
-0x63 	AOT_SET 	20 	Message ?
-
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x60||?||22|
+|-
+|0x61||DOOR_SET||32||
+|-
+|0x62||DOOR_AOT_SET_4P||40||
+|-
+|0x63||AOT_SET||20||Message ?
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x63 */
 	unsigned char event_type;
@@ -473,33 +478,46 @@ typedef struct {
 	short x,y,w,h;
 	short unknown1[3];	/* unknown1[1] can be result of calling a function */
 } script_aot_set_t;
-
-0x64 	AOT_SET_4P 	28
-0x65 	AOT_RESET 	10 	
-
+</nowiki></pre>
+|-
+|0x64||AOT_SET_4P||28||
+|-
+|0x65||AOT_RESET||10|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x65 */
 	unsigned char event_type;
 	unsigned char event_flag;
 	unsigned char unknown[7];
 } script_aot_reset_t;
-
-0x66 	AOT_ON 	2
-0x67 	ITEM_AOT_SET 	22
-0x68 	ITEM_AOT_SET_4P 	30
-0x69 	KAGE_SET 	14
-0x6a 	SUPER_SET 	16 	
-
+</nowiki></pre>
+|-
+|0x66||AOT_ON||2||
+|-
+|0x67||ITEM_AOT_SET||22||
+|-
+|0x68||ITEM_AOT_SET_4P||30||
+|-
+|0x69||KAGE_SET||14||
+|-
+|0x6a||SUPER_SET||16|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x6a */
 	unsigned char unknown[15];
 } script_super_set_t;
-
-0x6b 	KEEP_ITEM_CK 	2
-0x6c 	KEY_CK 	4
-0x6d 	TRG_CK 	4
-0x6e 	SCA_ID_SET 	4
-0x6f 	OM_BOMB 	2
+</nowiki></pre>
+|-
+|0x6b||KEEP_ITEM_CK||2||
+|-
+|0x6c||KEY_CK||4||
+|-
+|0x6d||TRG_CK||4||
+|-
+|0x6e||SCA_ID_SET||4||
+|-
+|0x6f||OM_BOMB||2||
+|}
 
 === 0x70-0x7f ===
 
