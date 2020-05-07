@@ -5,7 +5,8 @@ The .RDT file format is used to stored the description of a room in Resident Evi
 == Structure ==
 
 The structure is the same as the one for Resident Evil 2 .RDT. However there are some differences, listed below.
-Offset 6 (*.SCA)
+
+== Offset 6 (*.SCA) ==
 
 The header is 16 bytes.
 
