@@ -605,45 +605,63 @@ typedef struct {
 
 === 0x80-0x8f ===
 
-Byte 	Instruction 	Length 	Description
-0x80 	PLC_MOTION 	4
-0x81 	PLC_DEST 	8 	
-
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x80||PLC_MOTION||4||
+|-
+|0x81||PLC_DEST||8|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x81 */
 	unsigned char dummy;
 	unsigned char unknown0[2];
 	unsigned short unknown1[2];
 } script_plc_dest_t;
-
-0x82 	PLC_NECK 	10 	
-
+</nowiki></pre>
+|-
+|0x82||PLC_NECK||10|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x82 */
 	unsigned char unknown0;
 	unsigned short unknown1[3];
 	unsigned char unknown2[2];
 } script_plc_neck_t;
-
-0x83 	PLC_RET 	1
-0x84 	PLC_FLG 	4
-0x85 	PLC_GUN 	2
-0x86 	PLC_GUN_EFF 	1
-0x87 	PLC_STOP 	1
-0x88 	PLC_ROT 	4
-0x89 	PLC_CNT 	2 	
-
+</nowiki></pre>
+|-
+|0x83||PLC_RET||1||
+|-
+|0x84||PLC_FLG||4||
+|-
+|0x85||PLC_GUN||2||
+|-
+|0x86||PLC_GUN_EFF||1||
+|-
+|0x87||PLC_STOP||1||
+|-
+|0x88||PLC_ROT||4||
+|-
+|0x89||PLC_CNT||2|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x89 */
 	unsigned char unknown0;
 } script_plc_cnt_t;
-
-0x8a 	SPLC_RET 	1
-0x8b 	SPLC_SCE 	1
-0x8c 	PLC_SCE 	1
-0x8d 	SPL_WEAPON_CHG 	1
-0x8e 	PLC_MOT_NUM 	4
-0x8f 	EM_RESET 	2
+</nowiki></pre>
+|-
+|0x8a||SPLC_RET||1||
+|-
+|0x8b||SPLC_SCE||1||
+|-
+|0x8c||PLC_SCE||1||
+|-
+|0x8d||SPL_WEAPON_CHG||1||
+|-
+|0x8e||PLC_MOT_NUM||4||
+|-
+|0x8f||EM_RESET||2||
+|}
 
 == Offset 17, execution script ==
 
