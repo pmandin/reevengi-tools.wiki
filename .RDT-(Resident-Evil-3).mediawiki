@@ -208,7 +208,7 @@ typedef struct {
 !Byte!!Instruction!!Length!!Description
 |-
 |0x20||CALC_OP||6||Math operation on accumulator
-
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x20 */
 	unsigned char dummy;
@@ -216,6 +216,7 @@ typedef struct {
 	unsigned char accum_id;
 	short value;
 } script_calc_op_t;
+</nowiki></pre>
 |-
 |0x21||?||4||
 |-
@@ -250,36 +251,55 @@ typedef struct {
 
 === 0x30-0x3f ===
 
-Byte 	Instruction 	Length 	Description
-0x30 	LIGHT_POS_SET 	6
-0x31 	LIGHT_KIDO_SET 	6
-0x32 	LIGHT_COLOR_SET 	6
-0x33 	AHEAD_ROOM_SET 	4 	
-
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x30||LIGHT_POS_SET||6||
+|-
+|0x31||LIGHT_KIDO_SET||6||
+|-
+|0x32||LIGHT_COLOR_SET||6||
+|-
+|0x33||AHEAD_ROOM_SET||4|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x33 */
 	unsigned char dummy;
 	unsigned short value;
 } script_ahead_room_set_t;
-
-0x34 	ESPR_CTR 	10
-0x35 	EVAL_BGM_TBL_CK 	6
-0x36 	ITEM_GET_CK 	3
-0x37 	OM_REV 	2
-0x38 	CHASER_LIFE_INIT 	2
-0x39 	PARTS_BOMB 	16
-0x3a 	PARTS_DOWN 	16
-0x3b 	CHASER_ITEM_SET 	3
-0x3c 	WEAPON_CHG_OLD 	1
-0x3d 	SEL_EVT_ON 	2
-0x3e 	ITEM_LOST 	2
-0x3f 	FLOOR_SET 	3 	
-
+</nowiki></pre>
+|-
+|0x34||ESPR_CTR||10||
+|-
+|0x35||EVAL_BGM_TBL_CK||6||
+|-
+|0x36||ITEM_GET_CK||3||
+|-
+|0x37||OM_REV||2||
+|-
+|0x38||CHASER_LIFE_INIT||2||
+|-
+|0x39||PARTS_BOMB||16||
+|-
+|0x3a||PARTS_DOWN||16||
+|-
+|0x3b||CHASER_ITEM_SET||3||
+|-
+|0x3c||WEAPON_CHG_OLD||1||
+|-
+|0x3d||SEL_EVT_ON||2||
+|-
+|0x3e||ITEM_LOST||2||
+|-
+|0x3f||FLOOR_SET||3|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x3f */
 	unsigned char id;	/* Number of floor */
 	unsigned char value;	/* 0x00: off, 0x01: on */
 } script_floor_set_t;
+</nowiki></pre>
+|}
 
 === 0x40-0x4f ===
 
