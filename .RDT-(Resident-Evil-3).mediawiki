@@ -204,8 +204,10 @@ typedef struct {
 
 === 0x20-0x2f ===
 
-Byte 	Instruction 	Length 	Description
-0x20 	CALC_OP 	6 	Math operation on accumulator
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x20||CALC_OP||6||Math operation on accumulator
 
 typedef struct {
 	unsigned char opcode; /* 0x20 */
@@ -214,22 +216,37 @@ typedef struct {
 	unsigned char accum_id;
 	short value;
 } script_calc_op_t;
-
-0x21 	? 	4
-0x22 	EVT_CUT 	4
-0x23 	? 	1
-0x24 	CHASER_EVT_CLR 	2
-0x25 	MAP_OPEN 	4
-0x26 	POINT_ADD 	6
-0x27 	DOOR_CK 	1
-0x28 	DIEDEMO_ON 	1
-0x29 	DIR_CK 	8
-0x2a 	PARTS_SET 	6
-0x2b 	VLOOP_SET 	2
-0x2c 	OTA_BE_SET 	4
-0x2d 	LINE_BEGIN 	4
-0x2e 	LINE_MAIN 	6
-0x2f 	LINE_END 	2
+|-
+|0x21||?||4||
+|-
+|0x22||EVT_CUT||4||
+|-
+|0x23||?||1||
+|-
+|0x24||CHASER_EVT_CLR||2||
+|-
+|0x25||MAP_OPEN||4||
+|-
+|0x26||POINT_ADD||6||
+|-
+|0x27||DOOR_CK||1||
+|-
+|0x28||DIEDEMO_ON||1||
+|-
+|0x29||DIR_CK||8||
+|-
+|0x2a||PARTS_SET||6||
+|-
+|0x2b||VLOOP_SET||2||
+|-
+|0x2c||OTA_BE_SET||4||
+|-
+|0x2d||LINE_BEGIN||4||
+|-
+|0x2e||LINE_MAIN||6||
+|-
+|0x2f||LINE_END||2||
+|}
 
 === 0x30-0x3f ===
 
