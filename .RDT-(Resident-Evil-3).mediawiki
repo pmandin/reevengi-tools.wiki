@@ -121,68 +121,86 @@ typedef struct {
 
 === 0x10-0x1f ===
 
-Byte 	Instruction 	Length 	Description
-0x10 	While 	4 	
-
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x10||While||4|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x10 */
 	unsigned char dummy;
 	unsigned short block_length;
 } script_while_t;
-
+</nowiki></pre>
 This structure is followed by one or several conditions for the while (condition) instruction. Any condition evaluated to false will end the while () block.
-0x11 	EndWhile 	2
-0x12 	Do 	4 	
-
+|-
+|0x11||EndWhile||2||
+|-
+|0x12||Do||4|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x12 */
 	unsigned char dummy;
 	unsigned short block_length;
 } script_do_t;
-
-0x13 	EndDo 	2 	
+</nowiki></pre>
+|-
+|0x13||EndDo||2|| 	
 
 This structure is followed by one or several conditions for the do { } while (condition) instruction. Any condition evaluated to false will end the while () block.
-0x14 	Switch 	4 	
-
+|-
+|0x14||Switch||4|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x14 */
 	unsigned char unknown0;
 	unsigned char unknown1;
 	unsigned char dummy;
 } script_switch_t;
-
-0x15 	Case 	2 	
-
+</nowiki></pre>
+|-
+|0x15||Case||2|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x15 */
 	unsigned char dummy;
 } script_case_t;
-
+</nowiki></pre>
 This structure is followed by the condition to evaluate (See instruction 0x4c or 0x4e for example).
-0x16 	Default 	2
-0x17 	EndSwitch 	2
-0x18 	Goto 	6
-0x19 	Call 	2 	
-
+|-
+|0x16||Default||2||
+|-
+|0x17||EndSwitch||2||
+|-
+|0x18||Goto||6||
+|-
+|0x19||Call||2|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x19 */
 	unsigned char func_number; /* Function number of the script to call */
 } script_call_t;
-
-0x1a 	Return 	4
-0x1b 	Break 	2
-0x1c 	Breakpoint 	1
-0x1d 	EVAL_CC 	4
-0x1e 	Set 	4 	
-
+</nowiki></pre>
+|-
+|0x1a||Return||4||
+|-
+|0x1b||Break||2||
+|-
+|0x1c||Breakpoint||1||
+|-
+|0x1d||EVAL_CC||4||
+|-
+|0x1e||Set||4|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x1e */
 	unsigned char object;
 	unsigned short value;
 } script_set1e_t;
-
-0x1f 	Set 	4
+</nowiki></pre>
+|-
+|0x1f||Set||4||
+|}
 
 === 0x20-0x2f ===
 
