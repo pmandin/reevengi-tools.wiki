@@ -27,7 +27,9 @@ typedef struct {
 	signed short int Z2;
 	unsigned short unknown[4];
 } rdt_offset6elt_t;
+</nowiki></pre>
 
+<pre><nowiki>
 rdt_offset6elt_t Collision[Amount-1];
 </nowiki></pre>
 
