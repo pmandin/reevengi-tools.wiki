@@ -394,50 +394,68 @@ typedef struct {
 
 === 0x50-0x5f ===
 
-Byte 	Instruction 	Length 	Description
-0x50 	CUT_CHG 	2 	In a cutscene, change camera angle.
-
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x50||CUT_CHG||2||In a cutscene, change camera angle.
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x50 */
 	unsigned char camera;	/* New camera angle to use */
 } script_cut_chg_t;
-
-0x51 	CUT_OLD 	1
-0x52 	CUT_AUTO 	2
-0x53 	CUT_REPLACE 	3
-0x54 	CUT_BE_SET 	4
-0x55 	POS_SET 	8 	
-
+</nowiki></pre>
+|-
+|0x51||CUT_OLD||1||
+|-
+|0x52||CUT_AUTO||2||
+|-
+|0x53||CUT_REPLACE||3||
+|-
+|0x54||CUT_BE_SET||4||
+|-
+|0x55||POS_SET||8||	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x55 */
 	unsigned char dummy;
 	short x,y,z;	/* Position */
 } script_pos_set_t;
-
-0x56 	DIR_SET 	8 	
-
+</nowiki></pre>
+|-
+|0x56||DIR_SET||8|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x56 */
 	unsigned char dummy;
 	short x,y,z;	/* Direction */
 } script_dir_set_t;
-
-0x57 	SET_VIB0 	6
-0x58 	SET_VIB1 	6
-0x59 	SET_VIB_FADE 	8
-0x5a 	RBJ_SET 	2
-0x5b 	MESSAGE_ON 	6 	
-
+</nowiki></pre>
+|-
+|0x57||SET_VIB0||6||
+|-
+|0x58||SET_VIB1||6||
+|-
+|0x59||SET_VIB_FADE||8||
+|-
+|0x5a||RBJ_SET||2||
+|-
+|0x5b||MESSAGE_ON||6|| 	
+<pre><nowiki>
 typedef struct {
 	unsigned char opcode; /* 0x5b */
 	unsigned char id;	/* Message id */
 	unsigned short unknown[2];
 } script_message_on_t;
-
-0x5c 	RAIN_SET 	2
-0x5d 	MESSAGE_OFF 	1
-0x5e 	SHAKE_ON 	3
-0x5f 	WEAPON_CHG 	2
+</nowiki></pre>
+|-
+|0x5c||RAIN_SET||2||
+|-
+|0x5d||MESSAGE_OFF||1||
+|-
+|0x5e||SHAKE_ON||3||
+|-
+|0x5f||WEAPON_CHG||2||
+|}
 
 === 0x60-0x6f ===
 
