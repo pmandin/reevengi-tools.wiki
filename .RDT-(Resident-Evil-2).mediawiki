@@ -1431,16 +1431,26 @@ Set light color, a given camera.
 
 ==== 0x80-0x8e ====
 
-Byte	Instruction	Length	Description
-0x80	Se_vol	2	Multiply some values
-0x81	?	3+?	Perform a comparison
-0x82	?	3
-0x83	?	1
-0x84	?	2
-0x85	?	6	Related to offset 6 of RDT file
-0x86	Poison_ck	1	Check player poisoned status.
-0x87	Poison_clr	1	Clear player poisoned status (when using blue herb).
-0x88	Sce_Item_ck_Lost	3	
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x80||Se_vol||2||Multiply some values
+|-
+|0x81||?||3+?||Perform a comparison
+|-
+|0x82||?||3||
+|-
+|0x83||?||1||
+|-
+|0x84||?||2||
+|-
+|0x85||?||6||Related to offset 6 of RDT file
+|-
+|0x86||Poison_ck||1||Check player poisoned status.
+|-
+|0x87||Poison_clr||1||Clear player poisoned status (when using blue herb).
+|-
+|0x88||Sce_Item_ck_Lost||3||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x88 */
@@ -1449,12 +1459,19 @@ typedef struct {
 } script_item_have_and_remove_t;
 
 Check if player has a given item, and remove it from inventory if this is the case (likely used for single usage items).
-0x89	?	1
-0x8a	Nop	6
-0x8b	Nop	6
-0x8c	Nop	8
-0x8d	?	24	Related to room object list
-0x8e	?	24	Related to enemies
+|-
+|0x89||?||1||
+|-
+|0x8a||Nop||6||
+|-
+|0x8b||Nop||6||
+|-
+|0x8c||Nop||8||
+|-
+|0x8d||?||24||Related to room object list
+|-
+|0x8e||?||24||Related to enemies
+|}
 
 ==== Variables ====
 
