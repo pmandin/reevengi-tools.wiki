@@ -1347,14 +1347,22 @@ Play movie.
 
 ==== 0x70-0x7f ====
 
-Byte	Instruction	Length	Description
-0x70	Splc_ret	1
-0x71	Splc_sce	1
-0x72	Super_on	16
-0x73	Mirror_set	8
-0x74	Sce_fade_adjust	4
-0x75	Sce_espr3d_on2	22
-0x76	Sce_Item_get	3	
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x70||Splc_ret||1||
+|-
+|0x71||Splc_sce||1||
+|-
+|0x72||Super_on||16||
+|-
+|0x73||Mirror_set||8||
+|-
+|0x74||Sce_fade_adjust||4||
+|-
+|0x75||Sce_espr3d_on2||22||
+|-
+|0x76||Sce_Item_get||3||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x76 */
@@ -1363,12 +1371,18 @@ typedef struct {
 } script_inst76_t;
 
 Add item to inventory (like the guy giving the blue keycard at the start of RE2).
-0x77	Sce_line_start	4
-0x78	Sce_line_main	6
-0x79	Sce_line_end	1
-0x7a	Sce_parts_bomb	16
-0x7b	Sce_parts_down	16
-0x7c	Light_color_set	6	
+|-
+|0x77||Sce_line_start||4||
+|-
+|0x78||Sce_line_main||6||
+|-
+|0x79||Sce_line_end||1||
+|-
+|0x7a||Sce_parts_bomb||16||
+|-
+|0x7b||Sce_parts_down||16||
+|-
+|0x7c||Light_color_set||6||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x7c */
@@ -1378,7 +1392,8 @@ typedef struct {
 } script_light_set_color_t;
 
 Set color of one light, for current camera
-0x7d	Light_pos_set2	6	
+|-
+|0x7d||Light_pos_set2||6||
 
 typedef struct {
 	unsigned char opcode;	/* 0x7d */
@@ -1389,7 +1404,8 @@ typedef struct {
 } script_light_cam_set_pos_t;
 
 Change one of the light position components, for a given camera.
-0x7e	Light_kido_set2	6	
+|-
+|0x7e||Light_kido_set2||6||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x7e */
@@ -1400,7 +1416,8 @@ typedef struct {
 } script_light_cam_set_bright_t;
 
 Change light brightness, for a given camera.
-0x7f	Light_color_set2	6	
+|-
+|0x7f||Light_color_set2||6||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x7f */
@@ -1410,6 +1427,7 @@ typedef struct {
 } script_light_cam_set_color_t;
 
 Set light color, a given camera.
+|}
 
 ==== 0x80-0x8e ====
 
