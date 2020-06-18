@@ -946,8 +946,10 @@ typedef struct {
 
 ==== 0x40-0x4f ====
 
-Byte	Instruction	Length	Description
-0x40	Plc_dest	8	
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x40||Plc_dest||8||	
 
 typedef struct {
 	unsigned char opcode; /* 0x40 */
@@ -957,7 +959,8 @@ typedef struct {
 } script_inst40_t;
 
 Select animation pose and direction of current active entity.
-0x41	Plc_neck	10	
+|-
+|0x41||Plc_neck||10||
 
 typedef struct {
 	unsigned char opcode; /* 0x41 */
@@ -965,9 +968,12 @@ typedef struct {
 	unsigned short unknown1[4];
 } script_inst41_t;
 
-0x42	Plc_ret	1	Switch to status screen (after having picked up an item, or used an item).
-0x43	Plc_flg	4
-0x44	Sce_em_set	22	
+|-
+|0x42||Plc_ret||1||Switch to status screen (after having picked up an item, or used an item).
+|-
+|0x43||Plc_flg||4||
+|-
+|0x44||Sce_em_set||22||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x44 */
@@ -992,8 +998,10 @@ typedef struct {
 } script_em_set_t;
 
 Entity (enemy, other character)
-0x45	Col_chg_set	5
-0x46	Aot_reset	10	
+|-
+|0x45||Col_chg_set||5||
+|-
+|0x46||Aot_reset||10||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x46 */
@@ -1003,7 +1011,8 @@ typedef struct {
 } script_inst46_t;
 
 Seems to define the action to do when the player triggers an event.
-0x47	Aot_on	2	
+|-
+|0x47||Aot_on||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x47 */
@@ -1011,10 +1020,14 @@ typedef struct {
 } script_inst47_t;
 
 Activate object, present in the room objects list. For example, use a computer or open a desk.
-0x48	Super_set	16
-0x49	Super_reset	8
-0x4a	Plc_gun	2
-0x4b	Cut_replace	3	
+|-
+|0x48||Super_set||16||
+|-
+|0x49||Super_reset||8||
+|-
+|0x4a||Plc_gun||2||
+|-
+|0x4b||Cut_replace||3||
 
 typedef struct {
 	unsigned char opcode;	/* 0x4b */
@@ -1022,9 +1035,12 @@ typedef struct {
 } script_camswitch_swap_t;
 
 Browse the list of camera switches (offset 8 of file), swapping all values of camera 'from' and 'to' that matches cam[0] and cam[1].
-0x4c	Sce_espr_kill	5
-0x4d	?	22
-0x4e	Item_aot_set	22	Pickable object? Typewriter?
+|-
+|0x4c||Sce_espr_kill||5||
+|-
+|0x4d||?||22||
+|-
+|0x4e||Item_aot_set||22||Pickable object? Typewriter?
 
 typedef struct {
 	unsigned char opcode;	/* 0x4e */
@@ -1039,13 +1055,15 @@ typedef struct {
 } script_item_set_t;
 
 The item is added to the room object list.
-0x4f	Sce_key_ck	4	
+|-
+|0x4f||Sce_key_ck||4||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x4f */
 	char unknown1;
 	short unknown2;
 } script_inst4f_t;
+|}
 
 ==== 0x50-0x5f ====
 
