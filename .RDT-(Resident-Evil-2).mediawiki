@@ -768,7 +768,7 @@ typedef struct {
 This instruction sets one of the words of an internal register (composed of 3 words).
 |}
 
-0x30-0x3f
+==== 0x30-0x3f ====
 
 {| border="1"
 !Byte!!Instruction!!Length!!Description
@@ -781,7 +781,7 @@ This instruction sets one of the words of an internal register (composed of 3 wo
 |-
 |0x33||Dir_set||8||Set 3 words
 |-
-|0x34||Member_set||4	
+|0x34||Member_set||4||	
 
 typedef struct {
 	unsigned char opcode; /* 0x34 */
@@ -944,7 +944,8 @@ typedef struct {
 } script_inst3f_t;
 |}
 
-0x40-0x4f
+==== 0x40-0x4f ====
+
 Byte	Instruction	Length	Description
 0x40	Plc_dest	8	
 
@@ -1046,8 +1047,8 @@ typedef struct {
 	short unknown2;
 } script_inst4f_t;
 
-[edit]
-0x50-0x5f
+==== 0x50-0x5f ====
+
 Byte	Instruction	Length	Description
 0x50	Sce_trg_ck	4	
 
@@ -1174,8 +1175,9 @@ typedef struct {
 } script_inst5f_t;
 
 Seems related to volume or balance, for music or sound fx
-[edit]
-0x60-0x6f
+
+==== 0x60-0x6f ====
+
 Byte	Instruction	Length	Description
 0x60	Kage_set	14	
 
@@ -1288,8 +1290,9 @@ typedef struct {
 } script_movie_play_t;
 
 Play movie.
-[edit]
-0x70-0x7f
+
+==== 0x70-0x7f ====
+
 Byte	Instruction	Length	Description
 0x70	Splc_ret	1
 0x71	Splc_sce	1
@@ -1353,8 +1356,9 @@ typedef struct {
 } script_light_cam_set_color_t;
 
 Set light color, a given camera.
-[edit]
-0x80-0x8e
+
+==== 0x80-0x8e ====
+
 Byte	Instruction	Length	Description
 0x80	Se_vol	2	Multiply some values
 0x81	?	3+?	Perform a comparison
