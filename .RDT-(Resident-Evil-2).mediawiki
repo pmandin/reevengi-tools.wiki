@@ -1067,8 +1067,10 @@ typedef struct {
 
 ==== 0x50-0x5f ====
 
-Byte	Instruction	Length	Description
-0x50	Sce_trg_ck	4	
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x50||Sce_trg_ck||4||
 
 typedef struct {
 	unsigned char opcode;	/* 0x50 */
@@ -1076,7 +1078,8 @@ typedef struct {
 	short unknown2;
 } script_inst50_t;
 
-0x51	Sce_bgm_control	6	
+|-
+|0x51||Sce_bgm_control||6||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x51 */
@@ -1084,14 +1087,16 @@ typedef struct {
 } script_inst51_t;
 
 Seems related to music initialization
-0x52	Sce_espr_control	6	
+|-
+|0x52||Sce_espr_control||6||
 
 typedef struct {
 	unsigned char opcode;	/* 0x52 */
 	unsigned char unknown[5];
 } script_inst52_t;
 
-0x53	Sce_fade_set	6	
+|-
+|0x53||Sce_fade_set||6||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x53 */
@@ -1099,7 +1104,8 @@ typedef struct {
 } script_inst53_t;
 
 Seems related to fade in/out settings.
-0x54	Sce_espr3d_on	22	
+|-
+|0x54||Sce_espr3d_on||22||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x54 */
@@ -1107,7 +1113,8 @@ typedef struct {
 	short unknown[10];
 } script_inst54_t;
 
-0x55	Member_calc	6	
+|-
+|0x55||Member_calc||6||
 
 typedef struct {
 	unsigned char opcode;	/* 0x55 */
@@ -1115,14 +1122,16 @@ typedef struct {
 	short unknown[2];
 } script_inst55_t;
 
-0x56	Member_calc2	4	
+|-
+|0x56||Member_calc2||4||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x56 */
 	unsigned char unknown[3];
 } script_inst56_t;
 
-0x57	Sce_bgmtbl_set	8	
+|-
+|0x57||Sce_bgmtbl_set||8||
 
 typedef struct {
 	unsigned char opcode;	/* 0x57 */
@@ -1130,7 +1139,8 @@ typedef struct {
 	short unknown[3];
 } script_inst57_t;
 
-0x58	Plc_rot	4	
+|-
+|0x58||Plc_rot||4||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x58 */
@@ -1138,7 +1148,8 @@ typedef struct {
 	short unknown1;
 } script_inst58_t;
 
-0x59	Xa_on	4	
+|-
+|0x59||Xa_on||4||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x59 */
@@ -1147,7 +1158,8 @@ typedef struct {
 } script_sndplay_t;
 
 Play sound (character voice for example).
-0x5a	Weapon_chg	2	
+|-
+|0x5a||Weapon_chg||2||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x5a */
@@ -1155,21 +1167,24 @@ typedef struct {
 } script_inst5a_t;
 
 Checks player inventory.
-0x5b	Plc_cnt	2	
+|-
+|0x5b||Plc_cnt||2||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x5b */
 	unsigned char unknown;
 } script_inst5b_t;
 
-0x5c	Sce_shake_on	3	
+|-
+|0x5c||Sce_shake_on||3||
 
 typedef struct {
 	unsigned char opcode;	/* 0x5c */
 	char unknown[2];	/* Values are sign-extended to LONG before being processed */
 } script_inst5c_t;
 
-0x5d	Mizu_div_set	2	
+|-
+|0x5d||Mizu_div_set||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x5d */
@@ -1177,7 +1192,8 @@ typedef struct {
 } script_inst5d_t;
 
 Seems related to 3D model creation
-0x5e	Keep_Item_ck	2	
+|-
+|0x5e||Keep_Item_ck||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x5e */
@@ -1185,7 +1201,8 @@ typedef struct {
 } script_item_have_t;
 
 Check whether player has item in its inventory or not.
-0x5f	Xa_vol	2	
+|-
+|0x5f||Xa_vol||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x5f */
@@ -1193,11 +1210,14 @@ typedef struct {
 } script_inst5f_t;
 
 Seems related to volume or balance, for music or sound fx
+|}
 
 ==== 0x60-0x6f ====
 
-Byte	Instruction	Length	Description
-0x60	Kage_set	14	
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x60||Kage_set||14||
 
 typedef struct {
 	unsigned char opcode;	/* 0x60 */
@@ -1205,7 +1225,8 @@ typedef struct {
 	short unknown1[4];
 } script_inst60_t;
 
-0x61	Cut_be_set	4	
+|-
+|0x61||Cut_be_set||4||
 
 typedef struct {
 	unsigned char opcode;	/* 0x61 */
@@ -1213,7 +1234,8 @@ typedef struct {
 } script_inst61_t;
 
 Related to camera switches
-0x62	Sce_Item_lost	2	
+|-
+|0x62||Sce_Item_lost||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x62 */
@@ -1221,17 +1243,22 @@ typedef struct {
 } script_item_remove_t;
 
 Remove item from player inventory, after usage.
-0x63	Plc_gun_eff	1
-0x64	Sce_espr_on2	16
-0x65	Sce_espr_kill2	2	
+|-
+|0x63||Plc_gun_eff||1||
+|-
+|0x64||Sce_espr_on2||16||
+|-
+|0x65||Sce_espr_kill2||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x65 */
 	unsigned char unknown;
 } script_inst65_t;
 
-0x66	Plc_stop	1
-0x67	Aot_set_4p	28	Walls
+|-
+|0x66||Plc_stop||1||
+|-
+|0x67||Aot_set_4p||28||Walls
 
 typedef struct {
 	unsigned char opcode;	/* 0x67 */
@@ -1242,7 +1269,8 @@ typedef struct {
 } script_wall_set_t;
 
 The wall is added to the room objects list.
-0x68	Door_aot_set_4p	40	
+|-
+|0x68||Door_aot_set_4p||40||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x68 */
@@ -1251,7 +1279,8 @@ typedef struct {
 } script_inst68_t;
 
 This object is added to the room objects list.
-0x69	Item_aot_set_4p	30	
+|-
+|0x69||Item_aot_set_4p||30||
 
 typedef struct {
 	unsigned char opcode;	/* 0x69 */
@@ -1260,7 +1289,8 @@ typedef struct {
 } script_inst69_t;
 
 This object is added to the room objects list.
-0x6a	Light_pos_set	6	
+|-
+|0x6a||Light_pos_set||6||
 
 typedef struct {
 	unsigned char opcode;	/* 0x6a */
@@ -1271,7 +1301,8 @@ typedef struct {
 } script_light_set_pos_t;
 
 Change one of the light position components, for current camera.
-0x6b	Light_kido_set	4	
+|-
+|0x6b||Light_kido_set||4||
 
 typedef struct {
 	unsigned char opcode;	/* 0x6b */
@@ -1280,8 +1311,10 @@ typedef struct {
 } script_light_set_bright_t;
 
 Change brightness of one light, for current camera.
-0x6c	Rbj_reset	1	Related to offset 22 of RDT file
-0x6d	Sce_scr_move	4	
+|-
+|0x6c||Rbj_reset||1||Related to offset 22 of RDT file
+|-
+|0x6d||Sce_scr_move||4||
 
 typedef struct {
 	unsigned char opcode;	/* 0x6d */
@@ -1290,7 +1323,8 @@ typedef struct {
 } script_bg_set_pos_y_t;
 
 Set first row of screen to draw background images (Used for scrolling in room2000).
-0x6e	Parts_set	6	
+|-
+|0x6e||Parts_set||6||
 
 typedef struct {
 	unsigned char opcode;	/* 0x6e */
@@ -1300,7 +1334,8 @@ typedef struct {
 } script_inst6e_t;
 
 Set value in some memory location.
-0x6f	Movie_on	2	
+|-
+|0x6f||Movie_on||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x6f */
@@ -1308,6 +1343,7 @@ typedef struct {
 } script_movie_play_t;
 
 Play movie.
+|}
 
 ==== 0x70-0x7f ====
 
