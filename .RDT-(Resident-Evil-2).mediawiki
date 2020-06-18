@@ -599,9 +599,13 @@ typedef struct {
 |}
 
 ==== 0x20-0x2f ====
-Byte	Instruction	Length	Description
-0x20	Nop	1
-0x21	Ck	4	
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x20||Nop||1||
+|-
+|0x21||Ck||4||
 
 typedef struct {
 	unsigned char opcode;	/* 0x21 */
@@ -611,7 +615,8 @@ typedef struct {
 } script_bittest_t;
 
 Test bit in array.
-0x22	Set	4	
+|-
+|0x22||Set||4||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x22 */
@@ -625,7 +630,8 @@ typedef struct {
 } script_bitchg_t;
 
 Change bit in array.
-0x23	Cmp	6	
+|-
+|0x23||Cmp||6||	
 
 typedef struct {
 	unsigned char opcode; /* 0x23 */
@@ -643,7 +649,8 @@ typedef struct {
 } script_cmp_varw_t;
 
 Compare a value against one in an internal array.
-0x24	Save	4	
+|-
+|0x24||Save||4||
 
 typedef struct {
 	unsigned char opcode;	/* 0x24 */
@@ -652,7 +659,8 @@ typedef struct {
 } script_set_varw_t;
 
 Set a value for variable.
-0x25	Copy	3	
+|-
+|0x25||Copy||3||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x25 */
@@ -661,7 +669,8 @@ typedef struct {
 } script_copy_varw_t;
 
 Copy a word from source variable to destination variable
-0x26	Calc	6	
+|-
+|0x26||Calc||6||
 
 typedef struct {
 	unsigned char opcode;	/* 0x26 */
@@ -674,7 +683,8 @@ typedef struct {
 } script_op_varw_imm_t;
 
 Operation on a variable, using immediate value.
-0x27	Calc2	4	
+|-
+|0x27||Calc2||4||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x27 */
@@ -686,16 +696,20 @@ typedef struct {
 } script_op_varw_t;
 
 Operation on a variable, using other variable as parameter.
-0x28	Sce_rnd	1
-0x29	Cut_chg	2	
+|-
+|0x28||Sce_rnd||1||
+|-
+|0x29||Cut_chg||2||
 
 typedef struct {
 	unsigned char opcode;	/* 0x29 */
 	unsigned char id;	/* Set active camera */
 } script_cam_set_t;
 
-0x2a	Cut_old	1
-0x2b	Message_on	6	
+|-
+|0x2a||Cut_old||1||
+|-
+|0x2b||Message_on||6||
 
 typedef struct {
 	unsigned char opcode; /* 0x2b */
@@ -704,7 +718,8 @@ typedef struct {
 	unsigned char unknown1[3];
 } script_print_t;
 
-0x2c	Aot_set	20	Non pickable object (Obstacle, message when examining something, dead corpse, fire)
+|-
+|0x2c||Aot_set||20||Non pickable object (Obstacle, message when examining something, dead corpse, fire)
 
 typedef struct {
 	unsigned char opcode;	/* 0x2c */
@@ -716,7 +731,8 @@ typedef struct {
 } script_npitem_set_t;
 
 The non-pickable object is added to the room objects list.
-0x2d	Obj_model_set	38	Special item? Typewriter? Event trigger
+|-
+|0x2d||Obj_model_set||38||Special item? Typewriter? Event trigger
 
 typedef struct {
 	unsigned char opcode;	/* 0x2d */
@@ -725,7 +741,8 @@ typedef struct {
 } script_inst2d_set_t;
 
 This object is added to the room objects list.
-0x2e	Work_set	3	
+|-
+|0x2e||Work_set||3||	
 
 typedef struct {
 	unsigned char opcode; /* 0x2e */
@@ -739,7 +756,8 @@ typedef struct {
 } script_setactiveobject_t;
 
 This instruction select current object (player, entity, room object) on which further instructions will apply.
-0x2f	Speed_set	4	
+|-
+|0x2f||Speed_set||4||
 
 typedef struct {
 	unsigned char opcode; /* 0x2f */
@@ -748,7 +766,8 @@ typedef struct {
 } script_setregimm_t;
 
 This instruction sets one of the words of an internal register (composed of 3 words).
-[edit]
+|}
+
 0x30-0x3f
 Byte	Instruction	Length	Description
 0x30	Add_speed	1	Sets internal register from an internal memory location.
