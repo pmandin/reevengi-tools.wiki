@@ -769,12 +769,19 @@ This instruction sets one of the words of an internal register (composed of 3 wo
 |}
 
 0x30-0x3f
-Byte	Instruction	Length	Description
-0x30	Add_speed	1	Sets internal register from an internal memory location.
-0x31	Add_aspeed	1	Add 6 words together
-0x32	Pos_set	8	Set 3 words
-0x33	Dir_set	8	Set 3 words
-0x34	Member_set	4	
+
+{| border="1"
+!Byte!!Instruction!!Length!!Description
+|-
+|0x30||Add_speed||1||Sets internal register from an internal memory location.
+|-
+|0x31||Add_aspeed||1||Add 6 words together
+|-
+|0x32||Pos_set||8||Set 3 words
+|-
+|0x33||Dir_set||8||Set 3 words
+|-
+|0x34||Member_set||4	
 
 typedef struct {
 	unsigned char opcode; /* 0x34 */
@@ -826,7 +833,8 @@ typedef struct {
 } script_inst34_var_t;
 
 Set value in the structure of an entity (EM_SET).
-0x35	Member_set2	3	
+|-
+|0x35||Member_set2||3||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x35 */
@@ -841,7 +849,8 @@ typedef struct {
 } script_em_set_var_varw_t;
 
 Copy content varw variable value to a given value for current entity.
-0x36	Se_on	12	
+|-
+|0x36||Se_on||12||	
 
 typedef struct {
 	unsigned char opcode;	/* 0x36 */
@@ -850,8 +859,10 @@ typedef struct {
 	short unknown2[3];
 } script_inst36_t;
 
-0x37	Sca_id_set	4	Change camera
-0x38	Flr_set	3	
+|-
+|0x37||Sca_id_set||4||Change camera
+|-
+|0x38||Flr_set||3||
 
 typedef struct {
 	unsigned char opcode;	/* 0x38 */
@@ -859,9 +870,12 @@ typedef struct {
 	unsigned char flag;	/* Flag to clear or set bit 15 of last word of object at offset 11 */
 } script_floor_set_t;
 
-0x39	Dir_ck	8
-0x3a	Sce_espr_on	16	2D animation above background (fire)
-0x3b	Door_aot_set	32	
+|-
+|0x39||Dir_ck||8||
+|-
+|0x3a||Sce_espr_on||16||2D animation above background (fire)
+|-
+|0x3b||Door_aot_se||32||
 
 typedef struct {
 	unsigned char opcode;	/* 0x3b */
@@ -883,7 +897,8 @@ typedef struct {
 } script_door_t;
 
 The door is added to the room objects list.
-0x3c	Cut_auto	2	
+|-
+|0x3c||Cut_auto||2||	
 
 typedef struct {
 	unsigned char opcode; /* 0x3c */
@@ -891,7 +906,8 @@ typedef struct {
 } script_status_set_t;
 
 Select which screen (inventory or map) to show when switching to status screen with instruction 0x42.
-0x3d	Member_copy	3	
+|-
+|0x3d||Member_copy||3||
 
 typedef struct {
 	unsigned char opcode;	/* 0x3d */
@@ -900,7 +916,8 @@ typedef struct {
 } script_em_get_var_varw_t;
 
 Copy a given value for current entity to varw variable.
-0x3e	Member_cmp	6	
+|-
+|0x3e||Member_cmp||6||	
 
 typedef struct {
 	unsigned char opcode; /* 0x3e */
@@ -918,14 +935,15 @@ typedef struct {
 } script_cmpimm_t;
 
 Compare immediate value against a memory location
-0x3f	Plc_motion	4	
+|-
+|0x3f||Plc_motion||4||
 
 typedef struct {
 	unsigned char opcode; /* 0x3f */
 	unsigned char unknown[3];
 } script_inst3f_t;
+|}
 
-[edit]
 0x40-0x4f
 Byte	Instruction	Length	Description
 0x40	Plc_dest	8	
