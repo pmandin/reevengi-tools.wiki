@@ -1489,68 +1489,107 @@ Instructions 0x23 to 0x27 use 16 bits variables.
 {| border="1"
 !Array Number!!Bit!!Description
 |-
-|0|| ||Game status
-| ||0x19||Difficulty (0:Easy, 1:Normal, or vice versa).
+|0||&nbsp;||Game status
 |-
-|1|| ||?
-| ||0x00||Character (0:Leon, 1:Claire).
-| ||0x01||Scenario (0:A, 1:B).
-| ||0x06||Game type (0:Leon/Claire, 1:Hunk/Tofu, or vice versa).
-| ||0x1b||Letter box mode for cut scenes (0:disabled, 1:enabled).
+|&nbsp;||0x19||Difficulty (0:Easy, 1:Normal, or vice versa).
 |-
-|2|| ||Temporary status inside room?
-| ||0x07||Seems to be used as mutex on script functions, to avoid them being called twice, till current is finished.
+|1||&nbsp;||?
 |-
-|3|| ||?
+|&nbsp;||0x00||Character (0:Leon, 1:Claire).
 |-
-|4|| ||Permanent room status
-| ||0x05||room2010: Set if player saw the licker outside the window.
-| ||0x06||room2000: This bit controls whether doing the scrolling when first entering this room.
-| ||0x12||room10b0: Set if player put red jewel #1.
-| ||0x13||room10b0: Set if player put red jewel #2.
-| ||0x1a||room1010: Set if player already visited this room.
-| ||0x1b||room1010: Set if Kendo has been attacked.
-| ||0x3a||room3090: Set if player pushed button to get ladder down.
-| ||0x48||room2000: Player put medal in unicorn fountain.
-| ||0x55||room2040: Set if player entered the room for first time (see player from outside).
-| ||0x56||room2040: Set if player encountered licker for first time.
-| ||0x5b||room60c0: Set if player registered finger print.
-| ||0x88||room7000: Set if player reenabled electricity for train gate.
-| ||0x8c||room7000: Set if player opened train gate.
-| ||0x8e||room60c0: Set if finger print verified in Scenario B.
-| ||0x8f||room60c0: Set if finger print verified in Scenario A.
-| ||0x90||room7010: Set if player opened sockets stock.
-| ||0x94||room1100: Set if player pushed button to bring down ladder to room2000.
-| ||0x99||room2040: Set if cord on shutter is broken.
-| ||0xaf||room2070: Set if player used special key.
-| ||0xfe||Set for any room than needs some reinitialization?
+|&nbsp;||0x01||Scenario (0:A, 1:B).
 |-
-|5		?
-	0x02	room2040: Set if player examined corpse once.
-	0x03	room1010: Set if player examined dead Kendo once.
-	0x05	room1000: Related to lighting init.
-	0x06	room1000: Related to fire animations init.
-	0x07	room1000: Related to fire animations init.
-	0x0e	room1000: Set if player reached camera #5, triggers zombies change.
-	0x12	room1030: Set if Brad must appear in this room.
-	0x20-0x24	Set if entity (player, enemy, etc) is in targeted pose (instruction 0x40).
+|&nbsp;||0x06||Game type (0:Leon/Claire, 1:Hunk/Tofu, or vice versa).
 |-
-|6		Entities killed status
+|&nbsp;||0x1b||Letter box mode for cut scenes (0:disabled, 1:enabled).
+|-
+|2||&nbsp;||Temporary status inside room?
+|-
+|&nbsp;||0x07||Seems to be used as mutex on script functions, to avoid them being called twice, till current is finished.
+|-
+|3||&nbsp;||?
+|-
+|4||&nbsp;||Permanent room status
+|-
+|&nbsp;||0x05||room2010: Set if player saw the licker outside the window.
+|-
+|&nbsp;||0x06||room2000: This bit controls whether doing the scrolling when first entering this room.
+|-
+|&nbsp;||0x12||room10b0: Set if player put red jewel #1.
+|-
+|&nbsp;||0x13||room10b0: Set if player put red jewel #2.
+|-
+|&nbsp;||0x1a||room1010: Set if player already visited this room.
+|-
+|&nbsp;||0x1b||room1010: Set if Kendo has been attacked.
+|-
+|&nbsp;||0x3a||room3090: Set if player pushed button to get ladder down.
+|-
+|&nbsp;||0x48||room2000: Player put medal in unicorn fountain.
+|-
+|&nbsp;||0x55||room2040: Set if player entered the room for first time (see player from outside).
+|-
+|&nbsp;||0x56||room2040: Set if player encountered licker for first time.
+|-
+|&nbsp;||0x5b||room60c0: Set if player registered finger print.
+|-
+|&nbsp;||0x88||room7000: Set if player reenabled electricity for train gate.
+|-
+|&nbsp;||0x8c||room7000: Set if player opened train gate.
+|-
+|&nbsp;||0x8e||room60c0: Set if finger print verified in Scenario B.
+|-
+|&nbsp;||0x8f||room60c0: Set if finger print verified in Scenario A.
+|-
+|&nbsp;||0x90||room7010: Set if player opened sockets stock.
+|-
+|&nbsp;||0x94||room1100: Set if player pushed button to bring down ladder to room2000.
+|-
+|&nbsp;||0x99||room2040: Set if cord on shutter is broken.
+|-
+|&nbsp;||0xaf||room2070: Set if player used special key.
+|-
+|&nbsp;||0xfe||Set for any room than needs some reinitialization?
+|-
+|5|||&nbsp;||?
+|-
+|&nbsp;||0x02||room2040: Set if player examined corpse once.
+|-
+|&nbsp;||0x03||room1010: Set if player examined dead Kendo once.
+|-
+|&nbsp;||0x05||room1000: Related to lighting init.
+|-
+|&nbsp;||0x06||room1000: Related to fire animations init.
+|-
+|&nbsp;||0x07||room1000: Related to fire animations init.
+|-
+|&nbsp;||0x0e||room1000: Set if player reached camera #5, triggers zombies change.
+|-
+|&nbsp;||0x12||room1030: Set if Brad must appear in this room.
+|-
+|&nbsp;||0x20-0x24||Set if entity (player, enemy, etc) is in targeted pose (instruction 0x40).
+|-
+|6||&nbsp;||Entities killed status
 		Each bit is associated to a different enemy throughout the whole game, to check whether or not an enemy is definitely dead and should not respawn, when player reenter a room.
 |-
-|7		?
+|7||&nbsp;||?
 |-
-|8		Item grabbed status
+|8||&nbsp;||Item grabbed status
 		Each bit is associated to an item (instruction 0x4e) and is set whenever the player grabs this item.
 |-
-|0x0b		Player input
-	0x1f	Player answered to a question; 0:Yes, 1:No.
+|0x0b||&nbsp;||Player input
 |-
-|0x1d		Game status, kept through several replays.
-	0x02	room60c0: Set if player unlocked door in Scenario A.
-	0x09	room2040: Set if player used cord on shutter.
-	0x0a	room20f0: Set if player used cord on shutter.
-	0x11	room1030: Set if player encounters Brad (for next game ?).
+|&nbsp;||0x1f||Player answered a question; 0:Yes, 1:No.
+|-
+|0x1d||&nbsp;||Game status, kept through several replays.
+|-
+|&nbsp;||0x02||room60c0: Set if player unlocked door in Scenario A.
+|-
+|&nbsp;||0x09||room2040: Set if player used cord on shutter.
+|-
+|&nbsp;||0x0a||room20f0: Set if player used cord on shutter.
+|-
+|&nbsp;||0x11||room1030: Set if player encounters Brad (for next game ?).
 |}
 
 === Offset 17, execution script for room ===
