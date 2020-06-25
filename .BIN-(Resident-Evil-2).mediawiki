@@ -24,6 +24,12 @@ This file contains several ADT images concatenated one after the other. It start
 
 The number of images in the archive is thus the first offset/4, which is also the number of offsets stored at the start of the archive file.
 
+Each ADT file offset sits in this array at the position given by:
+<pre><nowiki>(stage-1)*512 + room*16 + camera</nowiki></pre>
+Thus it means max 16 different camera angles per room, and max 32 rooms per stage.
+
+Each ADT depacked file, contain 2 files: one raw 320x256 16 bits raw image (for the background), followed by a TIM image (mostly 320x128) which contains the masks for the background.
+
 == Resident Evil 2 PC, common/datp/espcore.bin ==
 
 This file contains several TIM images concatenated one after the other.
