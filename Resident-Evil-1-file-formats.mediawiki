@@ -14,7 +14,7 @@ For the Sega Saturn version, some files have an extra 16 byte header.
 |Background images (Gamecube version)
 |-
 |[[.BSS]]
-|Background images (Playstation version)
+|Background and masks images (Playstation version)
 |-
 |[[.DAT]]
 |Unknown
