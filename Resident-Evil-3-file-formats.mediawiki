@@ -27,7 +27,7 @@ Here is the list of file formats that can be found in the .DAT archive files. Or
 |Unknown (Playstation)
 |-
 |[[.BSS]]
-|Background images (Playstation)
+|Background and masks images (Playstation version)
 |-
 |[[.DAT]]
 |Unknown - can vary, sometimes this is movie data.
