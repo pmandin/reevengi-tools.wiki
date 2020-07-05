@@ -18,7 +18,7 @@ The libbs library from psxdev-libs package provides the two necessary routines/s
 
 The resolution of the image must be known for correct depacking, and these images use standard 320x240  resolution.
 
-== Decompression for TIM masks ==
+== RE2 Decompression for TIM masks ==
 
 The file starts with a LONG with is the uncompressed file length, then an unused WORD.
 The rest of the file are compressed blocks with an header byte beeing XXXYZZZZ. Bytes following this header are counter or offsets to source or already decompressed file.
@@ -80,6 +80,10 @@ void bsssld_depack(Uint8 *srcPtr, int srcLen, Uint8 **dstBufPtr, int *dstLength)
 	}
 }
 </nowiki></pre>
+
+== RE3 Decompression for TIM masks ==
+
+-TODO-
 
 == External links ==
 
