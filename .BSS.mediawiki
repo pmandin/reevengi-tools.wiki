@@ -83,7 +83,7 @@ void bsssld_depack_re2(Uint8 *srcPtr, int srcLen, Uint8 **dstBufPtr, int *dstLen
 
 == RE3 Decompression for TIM masks ==
 
-This routine is similar to the one for RE masks, but slightly different.
+This routine is similar to the one for RE masks, but slightly different. The first LONG does not seem to be the decompressed file length, so you may depack only a part of the file if you use it as is.
 
 <pre><nowiki>
 
