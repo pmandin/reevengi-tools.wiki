@@ -3,3 +3,7 @@ Welcome to the reevengi-tools wiki!
 [[Resident Evil file formats|Resident-Evil-1-file-formats]]  
 [[Resident Evil 2 file formats|Resident-Evil-2-file-formats]]  
 [[Resident Evil 3 file formats|Resident-Evil-3-file-formats]]
+
+Demos files:  
+[Resident Evil 2 PC Demo](https://www.fileplanet.com/archive/p-51271/Resident-Evil-2-Demo)  
+[Resident Evil 3 PC Demo](https://www.fileplanet.com/archive/p-44684/Resident-Evil-3-Demo)
