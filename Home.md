@@ -6,5 +6,7 @@ Welcome to the reevengi-tools wiki!
 
 Demos files:  
 [Resident Evil 2 PC Demo](https://www.fileplanet.com/archive/p-51271/Resident-Evil-2-Demo)  
+[Resident Evil 2 PS1 Demo](https://hiddenpalace.org/Biohazard_2_(Aug_6,_1997_demo))  
 [Resident Evil 3 PC Demo](https://www.fileplanet.com/archive/p-44684/Resident-Evil-3-Demo)  
-[Resident Evil 3 PC Demo](https://download.cnet.com/Resident-Evil-3-Nemesis-demo/3000-2095_4-10049952.html)
+[Resident Evil 3 PC Demo](https://download.cnet.com/Resident-Evil-3-Nemesis-demo/3000-2095_4-10049952.html)  
+[Resident Evil 3 PS1 Demo](https://hiddenpalace.org/Resident_Evil_3:_Nemesis_(Jan_4,_2000_demo))
