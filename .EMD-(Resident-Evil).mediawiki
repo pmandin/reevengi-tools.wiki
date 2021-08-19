@@ -45,6 +45,7 @@ unsigned char emd1_skel_mesh[count]; /* Mesh number on which to apply relative p
 Finally an array of elements which have a size of emd1_skel_header.size bytes each.
 
 <pre><nowiki>
+
 typedef struct {
 	short x_offset;	/* distance from reference point */
 	short y_offset;
@@ -138,6 +139,7 @@ typedef struct {
 A triangle is stored in this format:
 
 <pre><nowiki>
+
 typedef struct {
     unsigned long unknown; /* id 0x34000609 */
 
