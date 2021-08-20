@@ -16,7 +16,7 @@ This section starts with a header:
 
 <pre><nowiki>
 typedef struct {
-	unsigned short relpos_offset;/* Relative offset to emd1_skel_relpos[] array */
+	unsigned short bone_offset;/* Relative offset to emd1_skel_armature_t[] array */
 	unsigned short length; /* Relative offset to emd1_skel_data[] array, which is also length of relpos+armature+mesh numbers  */
 	unsigned short count; /* Number of objects in relpos,data2,mesh arrays? */
 	unsigned short size; /* Size of each element in emd1_skel_data[] array */
