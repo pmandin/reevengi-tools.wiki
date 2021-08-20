@@ -106,16 +106,27 @@ The 12bits values for angles are stored in the usual little endian order, you ju
 !Byte from file!!Target value!!Bits
 |-
 |XX||<nowiki>--XX</nowiki>||bits 7-0 of x angle for mesh # 0
+|-
 |YX||<nowiki>-X--</nowiki>||bits 3-0: bits 11-8 of x angle for mesh # 0
+|-
 |_||<nowiki>---Y</nowiki>||bits 7-4: bits 3-0 of y angle for mesh # 0
+|-
 |YY||<nowiki>-YY-</nowiki>||bits 11-4 of y angle for mesh # 0
+|-
 |ZZ||<nowiki>--ZZ</nowiki>||bits 7-0 of z angle for mesh # 0
+|-
 |XZ||<nowiki>-Z--</nowiki>||bits 3-0: bits 11-8 of z angle for mesh # 0
+|-
 |_||<nowiki>---X</nowiki>||bits 7-4: bits 3-0 of x angle for mesh # 1
+|-
 |XX||<nowiki>-XX-</nowiki>||bits 11-4 of x angle for mesh # 1
+|-
 |YY||<nowiki>--YY</nowiki>||bits 7-0 of y angle for mesh # 1
+|-
 |ZY||<nowiki>-Y--</nowiki>||bits 3-0: bits 11-8 of y angle for mesh # 1
+|-
 |_||<nowiki>---Z</nowiki>||bits 7-4: bits 3-0 of z angle for mesh # 1
+|-
 |ZZ||<nowiki>-ZZ-</nowiki>||bits 11-4 of z angle for mesh # 1
 |}
 and so on ...
