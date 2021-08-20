@@ -102,22 +102,22 @@ emd_sec2_data_t emd_sec2_data[];
 
 The 12bits values for angles are stored in the usual little endian order, you just need to split the bytes to get all needed bits. Here is some reference (for each skeleton mesh, you have 3 angles, x,y,z to apply on it):
 
-byte	target
-from	value
-file
-
-XX	--XX	bits 7-0 of x angle for mesh # 0		
-YX	-X--	bits 3-0: bits 11-8 of x angle for mesh # 0
-	---Y	bits 7-4: bits 3-0 of y angle for mesh # 0
-YY	-YY-	bits 11-4 of y angle for mesh # 0		
-ZZ	--ZZ	bits 7-0 of z angle for mesh # 0
-XZ	-Z--	bits 3-0: bits 11-8 of z angle for mesh # 0
-	---X	bits 7-4: bits 3-0 of x angle for mesh # 1
-XX	-XX-	bits 11-4 of x angle for mesh # 1
-YY	--YY	bits 7-0 of y angle for mesh # 1
-ZY	-Y--	bits 3-0: bits 11-8 of y angle for mesh # 1
-	---Z	bits 7-4: bits 3-0 of z angle for mesh # 1	
-ZZ	-ZZ-	bits 11-4 of z angle for mesh # 1
+{| border="1"
+!Byte from file!!Target value!!Bits
+|-
+|XX||<nowiki>--XX</nowiki>||bits 7-0 of x angle for mesh # 0
+|YX||<nowiki>-X--</nowiki>||bits 3-0: bits 11-8 of x angle for mesh # 0
+|_||<nowiki>---Y</nowiki>||bits 7-4: bits 3-0 of y angle for mesh # 0
+|YY||<nowiki>-YY-</nowiki>||bits 11-4 of y angle for mesh # 0
+|ZZ||<nowiki>--ZZ</nowiki>||bits 7-0 of z angle for mesh # 0
+|XZ||<nowiki>-Z--</nowiki>||bits 3-0: bits 11-8 of z angle for mesh # 0
+|_||<nowiki>---X</nowiki>||bits 7-4: bits 3-0 of x angle for mesh # 1
+|XX||<nowiki>-XX-</nowiki>||bits 11-4 of x angle for mesh # 1
+|YY||<nowiki>--YY</nowiki>||bits 7-0 of y angle for mesh # 1
+|ZY||<nowiki>-Y--</nowiki>||bits 3-0: bits 11-8 of y angle for mesh # 1
+|_||<nowiki>---Z</nowiki>||bits 7-4: bits 3-0 of z angle for mesh # 1
+|ZZ||<nowiki>-ZZ-</nowiki>||bits 11-4 of z angle for mesh # 1
+|}
 and so on ...
 
 12 bits values mean the complete cycle is done with values from 0 to 4095.
