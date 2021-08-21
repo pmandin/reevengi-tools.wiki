@@ -197,10 +197,10 @@ typedef struct {
     unsigned char dummy0,dummy1;
 
     unsigned char tu1,tv1; /* u,v texture coordinates of vertex 1 */
-    unsigned char dummy2,v0; /* v0: index for vertex 0 */
+    unsigned char dummy2,v0; /* v0: index for vertex and normal 0 */
 
     unsigned char tu2,tv2; /* u,v texture coordinates of vertex 2 */
-    unsigned char v1,v2; /* v1,v2: index for vertex 1,2 */
+    unsigned char v1,v2; /* v1,v2: index for vertex and normal 1,2 */
 } emd_triangle_t; /* Triangle */
 </nowiki></pre>
 
@@ -215,9 +215,11 @@ typedef struct {
     unsigned char dummy2,dummy3;
 
     unsigned char tu2,tv2; /* u,v texture coordinates of vertex 2 */
-    unsigned char v0,v1; /* v0,v1: index for vertex 0,1 */
+    unsigned char v0,v1; /* v0,v1: index for vertex and normal 0,1 */
 
     unsigned char tu3,tv3; /* u,v texture coordinates of vertex 2 */
-    unsigned char v2,v3; /* v2,v3: index for vertex 2,3 */
+    unsigned char v2,v3; /* v2,v3: index for vertex and normal 2,3 */
 } emd_quad_t; /* Quad */
 </nowiki></pre>
+
+NOTE: For rendering, must be drawn in order v0,v1,v3,v2
