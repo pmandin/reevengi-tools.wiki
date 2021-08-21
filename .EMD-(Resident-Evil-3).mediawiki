@@ -83,6 +83,7 @@ unsigned char emd3_skel_mesh[count]; /* Mesh number on which to apply relative p
 Finally an array of elements which have the size specified in the emd3_skel_header.size each.
 
 <pre><nowiki>
+
 typedef struct {
 	short x_speed;  /* speed at which moving the model */
 	short y_speed;
