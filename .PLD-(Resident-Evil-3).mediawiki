@@ -119,6 +119,6 @@ Unknown.
 
 See '''.EMD''' file, section 7.
 
-=== File/section 4 ===
+=== File/section 4, texture ===
 
 Embedded [[.TIM]] file.
