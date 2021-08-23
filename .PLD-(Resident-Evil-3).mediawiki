@@ -111,13 +111,13 @@ and so on ...
 </nowiki></pre>
 12 bits values mean the complete cycle is done with values from 0 to 4095.
 
-=== File/section 2 ===
-
-Unknown.
-
-=== File/section 3, meshes ===
+=== File/section 2, meshes ===
 
 See '''.EMD''' file, section 7.
+
+=== File/section 3 ===
+
+Unknown.
 
 === File/section 4, texture ===
 
