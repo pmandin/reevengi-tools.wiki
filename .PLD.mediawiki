@@ -73,6 +73,7 @@ unsigned char pld_sec2_mesh[count]; /* Mesh number on which to apply relative po
 Finally an array of elements which have a size of 76 bytes each.
 
 <pre><nowiki>
+
 typedef struct {
 	short x_speed;  	/* speed at which moving the model */
 	short y_speed;
