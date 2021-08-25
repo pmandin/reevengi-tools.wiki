@@ -5,6 +5,7 @@ Welcome to the reevengi-tools wiki!
 [[Resident Evil 3 file formats|Resident-Evil-3-file-formats]]
 
 Demos files:  
+[Resident Evil PS1 Demo](https://hiddenpalace.org/Resident_Evil_(Feb_8,_1996_prototype))
 [Resident Evil 2 PC Demo](https://www.fileplanet.com/archive/p-51271/Resident-Evil-2-Demo)  
 [Resident Evil 2 PS1 Demo](https://hiddenpalace.org/Biohazard_2_(Aug_6,_1997_demo))  
 [Resident Evil 3 PC Demo](https://www.fileplanet.com/archive/p-44684/Resident-Evil-3-Demo)  
