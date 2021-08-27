@@ -275,7 +275,7 @@ You can see the extra special characters in the file common/datu/font0.adt or co
 
 === Offset 16, initialization script for room ===
 
-This is the initialization script for the room. It starts with an array of unsigned short, giving offset to each function of the script. Thus, the first offset listed / 2 gives you the number of functions in the script. Then follows the script, in bytecode-style.
+This is the initialization script for the room. It starts with an array of unsigned long, giving offset to each function of the script. Thus, the first offset listed / 2 gives you the number of functions in the script. Then follows the script, in bytecode-style.
 
 ==== 0x00-0x0f ====
 
