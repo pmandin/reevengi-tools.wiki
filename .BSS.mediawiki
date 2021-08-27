@@ -4,11 +4,19 @@ The '''.BSS''' file format is used on [[Resident Evil]] game series on Playstati
 
 == Structure ==
 
+=== Playstation ===
+
 The file is an archive that contains several compressed images, aligned on 32KB boundaries (for Resident Evil) or 64KB boundaries (Resident Evil 2 and 3).
 
 For Resident Evil 2 and 3, the video stream compressed image (see below) for the background image is followed most likely by a TIM file (lightly compressed, maybe some kind of RLE compression, see below), which should be the masks image for the background.
 
 After this file you'll find the offset in the 64KB block and a counter of extra files, mostly 1. It appears the game engine contains hardcoded offsets to this position to find the mask offset.
+
+=== Saturn ===
+
+The file starts with a list of unsigned long offsets, to a number of 512 bytes block.
+
+- TODO -
 
 == Decompression ==
 
