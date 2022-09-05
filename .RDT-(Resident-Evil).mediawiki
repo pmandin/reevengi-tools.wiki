@@ -266,11 +266,13 @@ typedef struct {
 	unsigned char opcode;	/* 0x0c */
 	unsigned char id;
 	short x,y,w,h;
-	unsigned char unknown0[5];
+	unsigned char unknown0[2];
+	unsigned char anim;	/* Door animation */
+	unsigned char unknown1[2];
 	unsigned char next_stage_and_room;	/* bits 7,6,5: stage, 4,3,2,1,0: room */
 	short next_x,next_y,next_z;
 	short next_dir;
-	unsigned short unknown1;
+	unsigned char unknown2[2];
 } script_door_set_t;
 </nowiki></pre>
 Note: if stage=0, we must keep current stage, else switch stage.
