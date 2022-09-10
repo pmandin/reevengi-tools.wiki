@@ -45,7 +45,7 @@ Offset 4: unknown
 Offset 5: unknown
 Offset 6: Initialization Script(s) (*.SCD)
 Offset 7: Execution Script(s) (*.SCD)
-Offset 8: unknown
+Offset 8: Event scripts (*.EVT)
 Offset 9: skeleton
 Offset 10: skeleton animation steps
 Offset 11: unknown
