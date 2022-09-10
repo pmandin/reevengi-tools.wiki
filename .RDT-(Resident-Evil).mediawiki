@@ -12,25 +12,25 @@ The file is always named roomSXX0.rdt (or roomSXX1.rdt). 'S' is the game status/
 
 A RDT file starts with this header, to store count for different objects.
 
-<pre><nowiki>
+<pre>
 typedef struct {
   char unknown0;
   char num_cameras; /* Number of cameras of the room */
   char num_sound_banks; /* Number of sound banks, stored at offset 18 ? */
   char unknown1[3];
-  unsigned short unknown2[3];
+  unsigned short unknown2[3]; 
 
-  /* An array of 3 elements of unknown structure */
+  /* An array of 3 elements of unknown structure, defined below */
   rdt_header_part_t unknown3[3];
 } rdt_header_t;
-
+  
 typedef struct {
   long unknown_pos_x; /* Unknown 3D position */
   long unknown_pos_y;
   long unknown_pos_z;
   unsigned long unknown0[2];
 } rdt_header_part_t;
-</nowiki></pre>
+</pre>
 
 == Object list ==
 
