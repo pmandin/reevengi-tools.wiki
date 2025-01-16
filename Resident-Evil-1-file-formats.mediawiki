@@ -16,6 +16,9 @@ For the Sega Saturn version, some files have an extra 16 byte header.
 |[[.BSS]]
 |Background and masks images (Playstation version)
 |-
+|[[.CPK]]
+|Movies (Saturn version, all concatenated in a single file)
+|-
 |[[.DAT]]
 |Unknown
 |-
