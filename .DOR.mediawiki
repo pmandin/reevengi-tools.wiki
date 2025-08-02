@@ -12,7 +12,7 @@ A DOR file starts with this header, to store offsets to different objects, embed
 
 <pre><nowiki>
 typedef struct {
-	unsigned long unknown0;	/* Offset to ? */
+	unsigned long obj0_offset;	/* Offset to ? */
 	unsigned long tmd_offset;	/* Offset to embedded TMD file */
 	unsigned long tim_offset;	/* Offset to embedded TIM file */
 } dor_header_t;
@@ -20,7 +20,11 @@ typedef struct {
 
 === Offset 0 ===
 
--TODO-
+The structure starts with an array of relative offsets from the start of this structure.
+Thus, the number of items is rel_offset[0]/4.
+<pre><nowiki>
+unsigned long rel_offset[]; 
+</nowiki></pre>
 
 === Offset 1: embedded TMD file ===
 
