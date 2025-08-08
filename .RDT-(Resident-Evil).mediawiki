@@ -268,14 +268,52 @@ typedef struct {
 	unsigned char opcode;	/* 0x0c */
 	unsigned char id;
 	short x,y,w,h;
-	unsigned char unknown0[2];
-	unsigned char anim;	/* Door animation */
-	unsigned char unknown1[2];
+	unsigned char anim;	/* Door animation, i.e. index in array of door filenames (see below) */
+	unsigned char unknown0[4];
 	unsigned char next_stage_and_room;	/* bits 7,6,5: stage, 4,3,2,1,0: room */
 	short next_x,next_y,next_z;
 	short next_dir;
 	unsigned char unknown2[2];
 } script_door_set_t;
+</nowiki></pre>
+<pre><nowiki>
+/* Files are located in item_m1 directory */
+const char *doorfiles[]={
+	"door00.dor",
+	"door01.dor",
+	"door02.dor",
+	"door03.dor",
+	"door04.dor",
+	"door05.dor",
+	"door06.dor",
+	"door07.dor",
+	"door08.dor",
+	"door09.dor",
+	"door10.dor",
+	"door11.dor",
+	"door12.dor",
+	"door13.dor",
+	"door14.dor",
+	"mon.dor",
+	"ele03.dor",
+	"ele01.dor",
+	"ele01a.dor",
+	"ele01b.dor",
+	"ele02.dor",
+	"ele04.dor",
+	"kai01.dor",
+	"kai03.dor",
+	"kai02.dor",
+	"kai04.dor",
+	"lad01.dor",
+	"lad02.dor",
+	"door00k.dor",
+	"door01k.dor",
+	"door03k.dor",
+	"door05k.dor",
+	"door06k.dor",
+	"door15.dor"
+};
 </nowiki></pre>
 Note: if stage=0, we must keep current stage, else switch stage.
 |-
