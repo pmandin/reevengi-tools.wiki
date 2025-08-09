@@ -8,7 +8,7 @@ On Sega Saturn version, this file is compressed.
 
 The values are stored in Little-Endian order.
 
-The file is always named roomSXX0.rdt (or roomSXX1.rdt). 'S' is the game status/stage. 'XX' is the location number.
+The file is always named roomSXXC.rdt. 'S' is the game status/stage. 'XX' is the location number. 'C' is the character 0 for Chris, 1 for Jill.
 
 == Header ==
 
