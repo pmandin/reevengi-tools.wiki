@@ -2,7 +2,7 @@
 
 The '''.RDT''' file format is used to stored the description of a room in [[Resident Evil]] on Playstation or PC. It should contain the camera position (to correctly display 3D objects), the background images and sprites used to draw the scene, description of when to change camera, position of enemies when entering room, and so on...
 
-On Sega Saturn version, this file is compressed.
+On Sega Saturn version, this file is compressed using Sega PRS compressor. It is based on LZ77 compression with RLE emulation and extended matches. Various decompressors exist, like for example https://forums.qhimm.com/index.php?topic=11225.0
 
 == Structure ==
 
