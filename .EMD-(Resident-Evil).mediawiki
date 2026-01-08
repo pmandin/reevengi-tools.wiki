@@ -10,7 +10,7 @@ The values are stored in Little-Endian order.
 
 PC, PSX: There is a directory, which is stored at the end of the file, it contains 4 offsets. So its position is filesize-4*4 bytes.
 
-Saturn: Starts with a directory, it contains 4 offsets in Big-Endian order.
+Saturn: Starts with a directory, it contains 4 offsets in Big-Endian order. The first offset points to start of PC/PSX EMD file. The second offset points to end of PC/PSX EMD file.
 
 === File/Section 0, skeleton ===
 
