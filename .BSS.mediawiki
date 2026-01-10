@@ -14,9 +14,7 @@ After this file you'll find the offset in the 64KB block and a counter of extra 
 
 === Saturn ===
 
-The file starts with a list of unsigned long offsets, to a number of 512 bytes block.
-
-- TODO -
+The file starts with a list of 20 unsigned long offsets Big-Endian order.
 
 == Decompression ==
 
