@@ -17,7 +17,7 @@ After this file you'll find the offset in the 64KB block and a counter of extra 
 The file starts with a list of 20 unsigned long offsets Big-Endian order.
 There is a maximum of 8 camera angles per room, so offsets 0-7, 10-17 should be the only ones in use.
 <pre><nowiki>
- Offsets 0-9: Points to 256 color palette?
+ Offsets 0-9: Points to 256 color palette, in A1B5G5R5 format, Big-Endian
  Offsets 10-19: Points to compressed image data, packed using Sega PRS compression
 </nowiki></pre>
 
