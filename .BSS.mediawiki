@@ -21,7 +21,7 @@ There is a maximum of 8 camera angles per room, so offsets 0-7, 10-17 should be 
  Offsets 10-19: Points to compressed image data, packed using Sega PRS compression
 </nowiki></pre>
 
-Once depacked, the image data is organized in 64x64 tiles, and each swizzled in 8x8 blocks.
+Once depacked, the image data is organized in 8x8 tiles.
 
 == Decompression ==
 
