@@ -21,6 +21,8 @@ There is a maximum of 8 camera angles per room, so offsets 0-7, 10-17 should be 
  Offsets 10-19: Points to compressed image data, packed using Sega PRS compression
 </nowiki></pre>
 
+Once depacked, the image data is organized in 64x64 tiles, and each swizzled in 8x8 blocks.
+
 == Decompression ==
 
 Each image is compressed for use with Playstation MDEC decoder (the chip responsible for video decoding). An extra decompression step in software, to decode variable-length data (VLC), is performed before feeding the data through MDEC processing.
